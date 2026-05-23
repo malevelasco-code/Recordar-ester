@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<meta name="theme-color" content="#e8520a"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="Hola Ester"/>
+<title>Hola Ester 💙</title>
+<link rel="manifest" href="/manifest.json"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --naranja: #e8520a;
+    --naranja-claro: #ff7a3d;
+    --naranja-suave: #fff0e8;
+    --amarillo: #fbbf24;
+    --verde: #22c55e;
+    --rojo: #ef4444;
+    --azul: #3b82f6;
+    --violeta: #8b5cf6;
+    --rosa: #ec4899;
+    --fondo: #fff7f0;
+    --texto: #1a0a00;
+    --texto-suave: #6b4423;
+    --blanco: #ffffff;
+    --sombra: 0 8px 32px rgba(232,82,10,0.18);
+    --radio: 24px;
+    --fuente-base: 22px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; font-family: 'Nunito', sans-serif; background: var(--fondo); color: var(--texto); font-size: var(--fuente-base); overflow-x: hidden; }
+
+  /* ── PANTALLA ── */
+  .pantalla { display: none; flex-direction: column; min-height: 100vh; padding: 20px 16px 100px; max-width: 480px; margin: 0 auto; }
+  .pantalla.activa { display: flex; animation: fadeIn .35s ease; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+  /* ── HEADER ── */
+  .header { text-align: center; margin-bottom: 24px; }
+  .logo { font-family: 'Pacifico', cursive; font-size: 2.4rem; color: var(--naranja); text-shadow: 2px 3px 0 rgba(232,82,10,0.15); }
+  .subtitulo { font-size: 1rem; color: var(--texto-suave); font-weight: 600; margin-top: 2px; }
+
+  /* ── TARJETA PERSONAL ── */
+  .tarjeta-personal {
+    background: linear-gradient(135deg, var(--naranja) 0%, var(--naranja-claro) 100%);
+    border-radius: var(--radio);
+    padding: 24px;
+    color: white;
+    margin-bottom: 28px;
+    box-shadow: var(--sombra);
+    position: relative;
+    overflow: hidden;
+  }
+  .tarjeta-personal::before {
+    content: '💙';
+    position: absolute; right: 20px; top: 16px;
+    font-size: 2.5rem; opacity: .3;
+  }
+  .tarjeta-personal .nombre { font-size: 1.8rem; font-weight: 900; }
+  .tarjeta-personal .dato { font-size: 1rem; opacity: .92; margin-top: 6px; display: flex; align-items: center; gap: 8px; }
+  .tarjeta-personal .dato span { font-size: 1.2em; }
+
+  /* ── GRID PRINCIPAL ── */
+  .grid-main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid-main .btn-emergencia { grid-column: 1 / -1; }
+
+  /* ── BOTONES GRANDES ── */
+  .btn-seccion {
+    background: var(--blanco);
+    border: none;
+    border-radius: var(--radio);
+    padding: 22px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    transition: transform .15s, box-shadow .15s;
+    min-height: 120px;
+    width: 100%;
+    position: relative;
+  }
+  .btn-seccion:active { transform: scale(.96); box-shadow: 0 2px 8px rgba(0,0,0,0.10); }
+  .btn-seccion .icono { font-size: 2.8rem; line-height: 1; }
+  .btn-seccion .etiqueta { font-size: 1.05rem; font-weight: 800; color: var(--texto); text-align: center; }
+  .btn-seccion .badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--rojo); color: white;
+    border-radius: 50%; width: 26px; height: 26px;
+    font-size: .8rem; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-emergencia {
+    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+    min-height: 90px !important;
+  }
+  .btn-emergencia .etiqueta { color: white !important; font-size: 1.3rem !important; }
+  .btn-emergencia .icono { font-size: 2.4rem !important; }
+
+  /* ── BARRA INFERIOR ── */
+  .nav-bottom {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 2px solid #ffe0cc;
+    display: flex; justify-content: space-around; align-items: center;
+    padding: 8px 0 12px;
+    z-index: 100;
+    max-width: 480px; margin: 0 auto;
+  }
+  .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 6px 12px; border-radius: 12px; transition: background .15s; }
+  .nav-btn:active { background: var(--naranja-suave); }
+  .nav-btn .nav-icono { font-size: 1.7rem; }
+  .nav-btn .nav-label { font-size: .72rem; font-weight: 700; color: var(--texto-suave); font-family: 'Nunito',sans-serif; }
+  .nav-btn.activo .nav-label { color: var(--naranja); }
+  .nav-btn.activo .nav-icono { filter: drop-shadow(0 0 4px var(--naranja)); }
+
+  /* ── TÍTULOS DE SECCIÓN ── */
+  .titulo-seccion {
+    font-size: 1.7rem; font-weight: 900; color: var(--naranja);
+    margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
+  }
+  .btn-volver {
+    background: var(--naranja-suave); border: none;
+    border-radius: 50%; width: 48px; height: 48px;
+    font-size: 1.4rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px; flex-shrink: 0;
+  }
+
+  /* ── ITEMS DE LISTA ── */
+  .item-card {
+    background: white; border-radius: 18px;
+    padding: 18px 20px; margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    border-left: 5px solid var(--naranja);
+  }
+  .item-card .item-titulo { font-size: 1.2rem; font-weight: 800; }
+  .item-card .item-detalle { font-size: .95rem; color: var(--texto-suave); margin-top: 4px; }
+  .item-card .item-hora { font-size: 1.1rem; font-weight: 700; color: var(--naranja); }
+
+  /* ── BOTÓN AGREGAR ── */
+  .btn-agregar {
+    background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
+    color: white; border: none; border-radius: 18px;
+    padding: 18px; width: 100%; font-size: 1.1rem; font-weight: 800;
+    cursor: pointer; box-shadow: var(--sombra);
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-bottom: 16px;
+    transition: transform .15s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-agregar:active { transform: scale(.97); }
+
+  /* ── FORMULARIO ── */
+  .form-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.55); z-index: 200;
+    align-items: flex-end; justify-content: center;
+  }
+  .form-overlay.activo { display: flex; animation: slideUp .3s ease; }
+  @keyframes slideUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
+  .form-contenido {
+    background: white; border-radius: 28px 28px 0 0;
+    padding: 28px 20px 40px; width: 100%; max-width: 480px;
+    max-height: 85vh; overflow-y: auto;
+  }
+  .form-titulo { font-size: 1.4rem; font-weight: 900; color: var(--naranja); margin-bottom: 20px; }
+  .campo { margin-bottom: 16px; }
+  .campo label { display: block; font-size: 1rem; font-weight: 700; color: var(--texto-suave); margin-bottom: 6px; }
+  .campo input, .campo select, .campo textarea {
+    width: 100%; padding: 14px 16px;
+    border: 2px solid #ffe0cc; border-radius: 14px;
+    font-size: 1.05rem; font-family: 'Nunito', sans-serif;
+    background: var(--naranja-suave);
+    outline: none; color: var(--texto);
+    transition: border-color .2s;
+  }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--naranja); }
+  .campo textarea { resize: none; height: 90px; }
+  .form-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+  .btn-cancelar {
+    background: #f5f5f5; border: none; border-radius: 14px;
+    padding: 16px; font-size: 1rem; font-weight: 700;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+  }
+  .btn-guardar {
+    background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
+    color: white; border: none; border-radius: 14px;
+    padding: 16px; font-size: 1rem; font-weight: 800;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+  }
+
+  /* ── ALARMA MODAL ── */
+  .alarma-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(232,82,10,.92); z-index: 300;
+    flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 30px;
+  }
+  .alarma-overlay.activo { display: flex; animation: pulso .6s ease infinite alternate; }
+  @keyframes pulso { from { background: rgba(232,82,10,.9); } to { background: rgba(255,122,61,.95); } }
+  .alarma-icono { font-size: 5rem; margin-bottom: 16px; }
+  .alarma-titulo { font-size: 2rem; font-weight: 900; color: white; margin-bottom: 10px; }
+  .alarma-detalle { font-size: 1.2rem; color: rgba(255,255,255,.9); margin-bottom: 30px; }
+  .btn-tomado {
+    background: white; color: var(--naranja); border: none;
+    border-radius: 20px; padding: 20px 50px;
+    font-size: 1.4rem; font-weight: 900;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  }
+
+  /* ── EMERGENCIA ── */
+  .emergencia-card {
+    background: white; border-radius: 20px;
+    padding: 20px; margin-bottom: 14px;
+    border: 3px solid var(--rojo);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .emergencia-card .em-icono { font-size: 2.5rem; }
+  .emergencia-card .em-nombre { font-size: 1.2rem; font-weight: 800; }
+  .emergencia-card .em-tel { font-size: 1rem; color: var(--texto-suave); }
+  .btn-llamar {
+    background: var(--verde); color: white; border: none;
+    border-radius: 50%; width: 56px; height: 56px;
+    font-size: 1.5rem; cursor: pointer; margin-left: auto;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── CALENDARIO ── */
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 20px; }
+  .cal-dia-nombre { text-align: center; font-size: .8rem; font-weight: 700; color: var(--texto-suave); padding: 6px 0; }
+  .cal-dia {
+    text-align: center; padding: 10px 4px;
+    border-radius: 12px; font-size: 1rem; font-weight: 600;
+    cursor: pointer; min-height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .cal-dia:active { background: var(--naranja-suave); }
+  .cal-dia.hoy { background: var(--naranja); color: white; font-weight: 900; }
+  .cal-dia.tiene-evento::after { content: '●'; font-size: .5rem; color: var(--naranja); display: block; }
+  .cal-dia.hoy.tiene-evento::after { color: white; }
+  .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .cal-mes { font-size: 1.3rem; font-weight: 800; }
+  .cal-btn { background: var(--naranja-suave); border: none; border-radius: 12px; padding: 8px 14px; font-size: 1.2rem; cursor: pointer; }
+
+  /* ── ESTADO PAGO ── */
+  .badge-estado {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 12px; border-radius: 20px;
+    font-size: .9rem; font-weight: 700; margin-top: 6px;
+  }
+  .badge-pendiente { background: #fef3c7; color: #92400e; }
+  .badge-pagado { background: #dcfce7; color: #166534; }
+
+  /* ── HISTORIAL ── */
+  .historial-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; background: #f9fafb;
+    border-radius: 12px; margin-bottom: 8px;
+    font-size: .95rem;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+    background: #1a0a00; color: white;
+    padding: 14px 24px; border-radius: 14px;
+    font-size: 1rem; font-weight: 700;
+    z-index: 400; display: none;
+    white-space: nowrap;
+  }
+  .toast.activo { display: block; animation: fadeIn .3s ease; }
+
+  /* ── SALUDO VOZ ── */
+  .saludo-overlay {
+    display: none; position: fixed; inset: 0;
+    background: linear-gradient(160deg, var(--naranja) 0%, #ff9a5c 100%);
+    z-index: 500; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 40px;
+  }
+  .saludo-overlay.activo { display: flex; }
+  .saludo-corazon { font-size: 5rem; animation: latido 1s ease infinite; }
+  @keyframes latido { 0%,100%{transform:scale(1);} 50%{transform:scale(1.15);} }
+  .saludo-texto { font-size: 1.6rem; font-weight: 800; color: white; margin: 20px 0; line-height: 1.4; }
+  .saludo-btn {
+    background: white; color: var(--naranja); border: none;
+    border-radius: 20px; padding: 18px 48px;
+    font-size: 1.2rem; font-weight: 900;
+    cursor: pointer; font-family: 'Nunito', sans-serif;
+    box-shadow: 0 6px 24px rgba(0,0,0,.15);
+    margin-top: 10px;
+  }
+
+  /* ── DATOS MÉDICOS ── */
+  .dato-medico {
+    background: #fff0f0; border-radius: 14px;
+    padding: 14px 18px; margin-bottom: 10px;
+    border-left: 4px solid var(--rojo);
+  }
+  .dato-medico .dm-label { font-size: .9rem; font-weight: 700; color: var(--texto-suave); }
+  .dato-medico .dm-valor { font-size: 1.1rem; font-weight: 800; }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     SALUDO DE VOZ
+══════════════════════════════════════════ -->
+<div class="saludo-overlay activo" id="saludoOverlay">
+  <div class="saludo-corazon">💙</div>
+  <div class="saludo-texto">Hola Ester,<br>espero que tengas<br>un hermoso día.<br>Estoy acá para acompañarte.</div>
+  <button class="saludo-btn" onclick="cerrarSaludo()">¡Hola! Entrar ✨</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ALARMA DE MEDICACIÓN
+══════════════════════════════════════════ -->
+<div class="alarma-overlay" id="alarmaOverlay">
+  <div class="alarma-icono">💊</div>
+  <div class="alarma-titulo" id="alarmaTitulo">¡Hora de tu medicamento!</div>
+  <div class="alarma-detalle" id="alarmaDetalle">Losartán 50mg</div>
+  <button class="btn-tomado" onclick="marcarTomado()">✅ Ya lo tomé</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA: INICIO
+══════════════════════════════════════════ -->
+<div class="pantalla activa" id="p-inicio">
+  <div class="header">
+    <div class="logo">Hola Ester 💙</div>
+    <div class="subtitulo">Tu asistente con mucho cariño</div>
+  </div>
+
+  <!-- Tarjeta personal -->
+  <div class="tarjeta-personal">
+    <div class="nombre" id="tp-nombre">Ester González</div>
+    <div class="dato"><span>🎂</span> <span id="tp-nacimiento">15/03/1952</span></div>
+    <div class="dato"><span>🪪</span> <span id="tp-dni">12.345.678</span></div>
+    <div class="dato"><span>📱</span> <span id="tp-cel">+54 9 11 1234-5678</span></div>
+  </div>
+
+  <!-- Grid de secciones -->
+  <div class="grid-main">
+    <button class="btn-seccion" onclick="ir('p-medicacion')">
+      <div class="icono">💊</div>
+      <div class="etiqueta">Medicación</div>
+      <div class="badge" id="badge-med" style="display:none">0</div>
+    </button>
+    <button class="btn-seccion" onclick="ir('p-calendario')">
+      <div class="icono">📅</div>
+      <div class="etiqueta">Calendario</div>
+    </button>
+    <button class="btn-seccion" onclick="ir('p-turnos')">
+      <div class="icono">🏥</div>
+      <div class="etiqueta">Turnos Médicos</div>
+    </button>
+    <button class="btn-seccion" onclick="ir('p-pagos')">
+      <div class="icono">💰</div>
+      <div class="etiqueta">Pagos</div>
+      <div class="badge" id="badge-pagos" style="display:none">0</div>
+    </button>
+    <button class="btn-seccion" onclick="ir('p-cumples')">
+      <div class="icono">🎂</div>
+      <div class="etiqueta">Cumpleaños</div>
+    </button>
+    <button class="btn-seccion btn-emergencia" onclick="ir('p-emergencia')">
+      <div class="icono">🆘</div>
+      <div class="etiqueta">EMERGENCIA</div>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA: MEDICACIÓN
+══════════════════════════════════════════ -->
+<div class="pantalla" id="p-medicacion">
+  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
+  <div class="titulo-seccion">💊 Medicación</div>
+  <button class="btn-agregar" onclick="abrirForm('med')">+ Agregar medicamento</button>
+  <div id="lista-medicacion"></div>
+  <div class="titulo-seccion" style="font-size:1.2rem;margin-top:8px">📋 Historial del día</div>
+  <div id="historial-med"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA: CALENDARIO
+══════════════════════════════════════════ -->
+<div class="pantalla" id="p-calendario">
+  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
+  <div class="titulo-seccion">📅 Calendario</div>
+  <div class="cal-nav">
+    <button class="cal-btn" onclick="cambiarMes(-1)">◀</button>
+    <div class="cal-mes" id="cal-mes-titulo"></div>
+    <button class="cal-btn" onclick="cambiarMes(1)">▶</button>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <div class="titulo-seccion" style="font-size:1.2rem;margin-top:4px">Próximos eventos</div>
+  <div id="lista-eventos-cal"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA: TURNOS MÉDICOS
+══════════════════════════════════════════ -->
+<div class="pantalla" id="p-turnos">
+  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
+  <div class="titulo-seccion">🏥 Turnos Médicos</div>
+  <button class="btn-agregar" onclick="abrirForm('turno')">+ Agregar turno</button>
+  <div id="lista-turnos"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA: PAGOS
+══════════════════════════════════════════ -->
+<div class="pantalla" id="p-pagos">
+  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
+  <div class="titulo-seccion">💰 Pagos</div>
+  <button class="btn-agregar" onclick="abrirForm('pago')">+ Agregar pago</button>
+  <div id="lista-pagos"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA: CUMPLEAÑOS
+══════════════════════════════════════════ -->
+<div class="pantalla" id="p-cumples">
+  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
+  <div class="titulo-seccion">🎂 Cumpleaños</div>
+  <button class="btn-agregar" onclick="abrirForm('cumple')">+ Agregar cumpleaños</button>
+  <div id="lista-cumples"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PANTALLA: EMERGENCIA
+══════════════════════════════════════════ -->
+<div class="pantalla" id="p-emergencia">
+  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
+  <div class="titulo-seccion" style="color:var(--rojo)">🆘 Emergencia</div>
+  <div id="lista-emergencia"></div>
+  <div style="margin-top:20px">
+    <div class="titulo-seccion" style="font-size:1.2rem">Mis datos médicos</div>
+    <div class="dato-medico"><div class="dm-label">Grupo sanguíneo</div><div class="dm-valor" id="em-sangre">A+</div></div>
+    <div class="dato-medico"><div class="dm-label">Alergias</div><div class="dm-valor" id="em-alergias">Ninguna conocida</div></div>
+    <div class="dato-medico"><div class="dm-label">Medicamentos actuales</div><div class="dm-valor" id="em-meds">Ver sección Medicación</div></div>
+    <div class="dato-medico"><div class="dm-label">Médico de cabecera</div><div class="dm-valor" id="em-medico">Dr. García — 011 4444-5555</div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAVEGACIÓN INFERIOR
+══════════════════════════════════════════ -->
+<nav class="nav-bottom">
+  <button class="nav-btn activo" id="nav-inicio" onclick="ir('p-inicio')">
+    <div class="nav-icono">🏠</div>
+    <div class="nav-label">Inicio</div>
+  </button>
+  <button class="nav-btn" id="nav-medicacion" onclick="ir('p-medicacion')">
+    <div class="nav-icono">💊</div>
+    <div class="nav-label">Medicación</div>
+  </button>
+  <button class="nav-btn" id="nav-calendario" onclick="ir('p-calendario')">
+    <div class="nav-icono">📅</div>
+    <div class="nav-label">Calendario</div>
+  </button>
+  <button class="nav-btn" id="nav-emergencia" onclick="ir('p-emergencia')">
+    <div class="nav-icono">🆘</div>
+    <div class="nav-label">Emergencia</div>
+  </button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     FORMULARIOS
+══════════════════════════════════════════ -->
+
+<!-- FORM MEDICACIÓN -->
+<div class="form-overlay" id="form-med">
+  <div class="form-contenido">
+    <div class="form-titulo">💊 Nuevo medicamento</div>
+    <div class="campo"><label>Nombre del medicamento</label><input id="med-nombre" placeholder="Ej: Losartán"/></div>
+    <div class="campo"><label>Dosis</label><input id="med-dosis" placeholder="Ej: 50mg"/></div>
+    <div class="campo"><label>Horario (primer toma)</label><input id="med-hora1" type="time"/></div>
+    <div class="campo"><label>Horario (segunda toma, opcional)</label><input id="med-hora2" type="time"/></div>
+    <div class="campo"><label>Indicaciones</label><textarea id="med-indicaciones" placeholder="Ej: Tomar con agua, antes de comer"></textarea></div>
+    <div class="form-btns">
+      <button class="btn-cancelar" onclick="cerrarForm('med')">Cancelar</button>
+      <button class="btn-guardar" onclick="guardarMed()">Guardar 💾</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORM TURNO -->
+<div class="form-overlay" id="form-turno">
+  <div class="form-contenido">
+    <div class="form-titulo">🏥 Nuevo turno médico</div>
+    <div class="campo"><label>Médico / Especialista</label><input id="turno-medico" placeholder="Ej: Dr. García - Cardiología"/></div>
+    <div class="campo"><label>Dirección</label><input id="turno-dir" placeholder="Ej: Av. Corrientes 1234"/></div>
+    <div class="campo"><label>Teléfono</label><input id="turno-tel" placeholder="Ej: 011 4444-5555" type="tel"/></div>
+    <div class="campo"><label>Fecha</label><input id="turno-fecha" type="date"/></div>
+    <div class="campo"><label>Horario</label><input id="turno-hora" type="time"/></div>
+    <div class="campo"><label>Notas</label><textarea id="turno-notas" placeholder="Ej: Llevar estudios anteriores"></textarea></div>
+    <div class="form-btns">
+      <button class="btn-cancelar" onclick="cerrarForm('turno')">Cancelar</button>
+      <button class="btn-guardar" onclick="guardarTurno()">Guardar 💾</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORM PAGO -->
+<div class="form-overlay" id="form-pago">
+  <div class="form-contenido">
+    <div class="form-titulo">💰 Nuevo pago</div>
+    <div class="campo"><label>Servicio</label>
+      <select id="pago-tipo">
+        <option>Celular</option><option>Luz</option><option>Agua</option>
+        <option>Gas</option><option>Internet</option><option>Impuesto</option><option>Otro</option>
+      </select>
+    </div>
+    <div class="campo"><label>Monto</label><input id="pago-monto" placeholder="Ej: $8.500" type="text"/></div>
+    <div class="campo"><label>Fecha de vencimiento</label><input id="pago-fecha" type="date"/></div>
+    <div class="form-btns">
+      <button class="btn-cancelar" onclick="cerrarForm('pago')">Cancelar</button>
+      <button class="btn-guardar" onclick="guardarPago()">Guardar 💾</button>
+    </div>
+  </div>
+</div>
+
+<!-- FORM CUMPLEAÑOS -->
+<div class="form-overlay" id="form-cumple">
+  <div class="form-contenido">
+    <div class="form-titulo">🎂 Nuevo cumpleaños</div>
+    <div class="campo"><label>Nombre</label><input id="cumple-nombre" placeholder="Ej: Ana"/></div>
+    <div class="campo"><label>Relación</label><input id="cumple-relacion" placeholder="Ej: Hija, amiga, vecina…"/></div>
+    <div class="campo"><label>Fecha de nacimiento</label><input id="cumple-fecha" type="date"/></div>
+    <div class="form-btns">
+      <button class="btn-cancelar" onclick="cerrarForm('cumple')">Cancelar</button>
+      <button class="btn-guardar" onclick="guardarCumple()">Guardar 💾</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SERVICE WORKER para PWA -->
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js').catch(()=>{});
+}
+</script>
+
+<script>
+// ══════════════════════════════════════════════════════════
+//  HOLA ESTER — Lógica completa
+//  Datos persistidos en localStorage (funciona offline + online)
+// ══════════════════════════════════════════════════════════
+
+// ── ESTADO GLOBAL ─────────────────────────────────────────
+const DATOS_DEFECTO = {
+  perfil: {
+    nombre: 'Ester González',
+    nacimiento: '15/03/1952',
+    dni: '12.345.678',
+    celular: '+54 9 11 1234-5678'
+  },
+  medicacion: [
+    { id:1, nombre:'Losartán', dosis:'50mg', hora1:'08:00', hora2:'20:00', indicaciones:'Tomar con agua' }
+  ],
+  turnos: [],
+  pagos: [
+    { id:1, tipo:'Luz', monto:'$8.500', fecha:'2025-06-10', pagado:false },
+    { id:2, tipo:'Gas', monto:'$5.200', fecha:'2025-06-15', pagado:false }
+  ],
+  cumples: [
+    { id:1, nombre:'Ana', relacion:'Hija', fecha:'1985-03-15' }
+  ],
+  emergencia: [
+    { nombre:'Hijo/a - Emergencias', tel:'1234567890', icono:'👨‍👩‍👧' },
+    { nombre:'SAME', tel:'107', icono:'🚑' },
+    { nombre:'Policía', tel:'911', icono:'👮' },
+    { nombre:'Bomberos', tel:'100', icono:'🚒' }
+  ],
+  historialMed: [],
+  datosMedicos: {
+    sangre: 'A+',
+    alergias: 'Ninguna conocida',
+    medico: 'Dr. García — 011 4444-5555'
+  }
+};
+
+function cargarDatos() {
+  try {
+    const guardado = localStorage.getItem('holaEsterDatos');
+    return guardado ? JSON.parse(guardado) : JSON.parse(JSON.stringify(DATOS_DEFECTO));
+  } catch(e) {
+    return JSON.parse(JSON.stringify(DATOS_DEFECTO));
+  }
+}
+
+function guardarDatos() {
+  localStorage.setItem('holaEsterDatos', JSON.stringify(estado));
+}
+
+let estado = cargarDatos();
+
+// ── NAVEGACIÓN ────────────────────────────────────────────
+let pantallaActual = 'p-inicio';
+
+function ir(id) {
+  document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+  document.getElementById(id).classList.add('activa');
+  pantallaActual = id;
+  // scroll top
+  document.getElementById(id).scrollTop = 0;
+  window.scrollTo(0,0);
+  // nav activo
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('activo'));
+  const mapNav = {
+    'p-inicio':'nav-inicio','p-medicacion':'nav-medicacion',
+    'p-calendario':'nav-calendario','p-emergencia':'nav-emergencia'
+  };
+  if(mapNav[id]) document.getElementById(mapNav[id]).classList.add('activo');
+  // renderizar
+  if(id==='p-medicacion') renderMedicacion();
+  if(id==='p-turnos') renderTurnos();
+  if(id==='p-pagos') renderPagos();
+  if(id==='p-cumples') renderCumples();
+  if(id==='p-emergencia') renderEmergencia();
+  if(id==='p-calendario') renderCalendario();
+}
+
+// ── SALUDO DE VOZ ─────────────────────────────────────────
+function cerrarSaludo() {
+  document.getElementById('saludoOverlay').classList.remove('activo');
+  hablar('Hola Ester, espero que tengas un hermoso día. Estoy acá para acompañarte.');
+  renderPerfil();
+  actualizarBadges();
+  verificarCumples();
+}
+
+function hablar(texto) {
+  if (!('speechSynthesis' in window)) return;
+  const u = new SpeechSynthesisUtterance(texto);
+  u.lang = 'es-AR';
+  u.rate = 0.88;
+  u.pitch = 1.1;
+  u.volume = 1;
+  // Elegir voz en español si disponible
+  const voces = speechSynthesis.getVoices();
+  const voz = voces.find(v => v.lang.startsWith('es')) || voces[0];
+  if (voz) u.voice = voz;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+// ── PERFIL ────────────────────────────────────────────────
+function renderPerfil() {
+  const p = estado.perfil;
+  document.getElementById('tp-nombre').textContent = p.nombre;
+  document.getElementById('tp-nacimiento').textContent = p.nacimiento;
+  document.getElementById('tp-dni').textContent = p.dni;
+  document.getElementById('tp-cel').textContent = p.celular;
+  document.getElementById('em-sangre').textContent = estado.datosMedicos.sangre;
+  document.getElementById('em-alergias').textContent = estado.datosMedicos.alergias;
+  document.getElementById('em-medico').textContent = estado.datosMedicos.medico;
+}
+
+// ── BADGES ────────────────────────────────────────────────
+function actualizarBadges() {
+  // Medicación de hoy pendiente
+  const hoy = new Date();
+  const horaActual = hoy.getHours() * 60 + hoy.getMinutes();
+  let pendMed = 0;
+  estado.medicacion.forEach(m => {
+    const tom = estado.historialMed.filter(h => h.medId===m.id && h.fecha===fechaHoy());
+    const tomas = m.hora2 ? 2 : 1;
+    pendMed += tomas - tom.length;
+  });
+  const bm = document.getElementById('badge-med');
+  if(pendMed > 0) { bm.style.display='flex'; bm.textContent=pendMed; }
+  else bm.style.display='none';
+
+  // Pagos pendientes
+  const pendPag = estado.pagos.filter(p=>!p.pagado).length;
+  const bp = document.getElementById('badge-pagos');
+  if(pendPag > 0) { bp.style.display='flex'; bp.textContent=pendPag; }
+  else bp.style.display='none';
+}
+
+function fechaHoy() {
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+}
+
+// ── MEDICACIÓN ────────────────────────────────────────────
+function renderMedicacion() {
+  const lista = document.getElementById('lista-medicacion');
+  const hist = document.getElementById('historial-med');
+  if(!estado.medicacion.length) {
+    lista.innerHTML = '<div style="text-align:center;color:#aaa;padding:30px;font-size:1.1rem">No hay medicamentos cargados todavía</div>';
+  } else {
+    lista.innerHTML = estado.medicacion.map(m => {
+      const tomadas = estado.historialMed.filter(h=>h.medId===m.id && h.fecha===fechaHoy());
+      const total = m.hora2 ? 2 : 1;
+      const ok = tomadas.length >= total;
+      return `<div class="item-card" style="border-color:${ok?'var(--verde)':'var(--naranja)'}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <div class="item-titulo">💊 ${m.nombre}</div>
+            <div class="item-detalle">${m.dosis}</div>
+            <div class="item-hora">${m.hora1}${m.hora2?' — '+m.hora2:''}</div>
+            ${m.indicaciones?`<div class="item-detalle" style="margin-top:4px">📌 ${m.indicaciones}</div>`:''}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <button onclick="registrarToma(${m.id},'${m.hora1}')" style="background:${ok?'var(--verde)':'var(--naranja)'};color:white;border:none;border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;">
+              ${ok?'✅ Tomado':'Marcar tomado'}
+            </button>
+            <button onclick="eliminarMed(${m.id})" style="background:#fee2e2;color:#dc2626;border:none;border-radius:12px;padding:8px 12px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;">🗑️ Borrar</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const histHoy = estado.historialMed.filter(h=>h.fecha===fechaHoy());
+  if(!histHoy.length) {
+    hist.innerHTML = '<div style="color:#aaa;font-size:1rem;padding:10px">Todavía no tomaste ningún medicamento hoy</div>';
+  } else {
+    hist.innerHTML = histHoy.map(h=>`
+      <div class="historial-item">✅ ${h.nombre} — ${h.hora}</div>
+    `).join('');
+  }
+}
+
+function registrarToma(id, hora) {
+  const med = estado.medicacion.find(m=>m.id===id);
+  if(!med) return;
+  estado.historialMed.push({ medId:id, nombre:med.nombre, hora:horaActual(), fecha:fechaHoy() });
+  guardarDatos();
+  actualizarBadges();
+  renderMedicacion();
+  toast(`✅ ${med.nombre} registrado`);
+  hablar(`Muy bien Ester, ${med.nombre} anotado.`);
+  vibrar();
+}
+
+function eliminarMed(id) {
+  estado.medicacion = estado.medicacion.filter(m=>m.id!==id);
+  guardarDatos();
+  actualizarBadges();
+  renderMedicacion();
+  toast('Medicamento eliminado');
+}
+
+function horaActual() {
+  const d = new Date();
+  return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+}
+
+function guardarMed() {
+  const nombre = document.getElementById('med-nombre').value.trim();
+  if(!nombre) { toast('⚠️ Ingresá el nombre del medicamento'); return; }
+  const nuevo = {
+    id: Date.now(),
+    nombre,
+    dosis: document.getElementById('med-dosis').value.trim() || '—',
+    hora1: document.getElementById('med-hora1').value || '08:00',
+    hora2: document.getElementById('med-hora2').value || '',
+    indicaciones: document.getElementById('med-indicaciones').value.trim()
+  };
+  estado.medicacion.push(nuevo);
+  guardarDatos();
+  cerrarForm('med');
+  actualizarBadges();
+  renderMedicacion();
+  toast(`💊 ${nombre} guardado`);
+  programarAlarma(nuevo);
+}
+
+// ── TURNOS ────────────────────────────────────────────────
+function renderTurnos() {
+  const lista = document.getElementById('lista-turnos');
+  if(!estado.turnos.length) {
+    lista.innerHTML = '<div style="text-align:center;color:#aaa;padding:30px;font-size:1.1rem">No hay turnos cargados</div>';
+    return;
+  }
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const ordenados = [...estado.turnos].sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
+  lista.innerHTML = ordenados.map(t => {
+    const f = new Date(t.fecha+'T12:00:00');
+    const esHoy = f.toDateString()===new Date().toDateString();
+    const pasado = f < hoy;
+    return `<div class="item-card" style="border-color:${esHoy?'var(--verde)':pasado?'#ccc':'var(--azul)'}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div class="item-titulo">🏥 ${t.medico}</div>
+          <div class="item-hora">${formatFecha(t.fecha)} a las ${t.hora}</div>
+          ${t.dir?`<div class="item-detalle">📍 ${t.dir}</div>`:''}
+          ${t.tel?`<div class="item-detalle">📞 ${t.tel}</div>`:''}
+          ${t.notas?`<div class="item-detalle">📝 ${t.notas}</div>`:''}
+          ${esHoy?'<div style="color:var(--verde);font-weight:800;margin-top:6px">🌟 ¡ES HOY!</div>':''}
+        </div>
+        <button onclick="eliminarTurno(${t.id})" style="background:#fee2e2;color:#dc2626;border:none;border-radius:12px;padding:10px;font-size:.9rem;cursor:pointer;font-family:'Nunito',sans-serif;">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function guardarTurno() {
+  const medico = document.getElementById('turno-medico').value.trim();
+  if(!medico) { toast('⚠️ Ingresá el nombre del médico'); return; }
+  const nuevo = {
+    id: Date.now(),
+    medico,
+    dir: document.getElementById('turno-dir').value.trim(),
+    tel: document.getElementById('turno-tel').value.trim(),
+    fecha: document.getElementById('turno-fecha').value,
+    hora: document.getElementById('turno-hora').value || '00:00',
+    notas: document.getElementById('turno-notas').value.trim()
+  };
+  estado.turnos.push(nuevo);
+  guardarDatos();
+  cerrarForm('turno');
+  renderTurnos();
+  toast(`🏥 Turno con ${medico} guardado`);
+}
+
+function eliminarTurno(id) {
+  estado.turnos = estado.turnos.filter(t=>t.id!==id);
+  guardarDatos();
+  renderTurnos();
+  toast('Turno eliminado');
+}
+
+// ── PAGOS ─────────────────────────────────────────────────
+function renderPagos() {
+  const lista = document.getElementById('lista-pagos');
+  if(!estado.pagos.length) {
+    lista.innerHTML = '<div style="text-align:center;color:#aaa;padding:30px;font-size:1.1rem">No hay pagos cargados</div>';
+    return;
+  }
+  const iconos = {Celular:'📱',Luz:'💡',Agua:'💧',Gas:'🔥',Internet:'🌐',Impuesto:'🏛️',Otro:'💳'};
+  lista.innerHTML = estado.pagos.map(p => {
+    const venc = new Date(p.fecha+'T12:00:00');
+    const hoy = new Date(); hoy.setHours(0,0,0,0);
+    const vencido = !p.pagado && venc < hoy;
+    return `<div class="item-card" style="border-color:${p.pagado?'var(--verde)':vencido?'var(--rojo)':'var(--amarillo)'}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="item-titulo">${iconos[p.tipo]||'💳'} ${p.tipo}</div>
+          <div class="item-hora">${p.monto}</div>
+          <div class="item-detalle">Vence: ${formatFecha(p.fecha)}</div>
+          <div class="badge-estado ${p.pagado?'badge-pagado':'badge-pendiente'}">
+            ${p.pagado?'✅ Pagado':'⏰ Pendiente'}
+          </div>
+          ${vencido?'<div style="color:var(--rojo);font-weight:800;font-size:.9rem">⚠️ VENCIDO</div>':''}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+          ${!p.pagado?`<button onclick="marcarPago(${p.id})" style="background:var(--verde);color:white;border:none;border-radius:14px;padding:12px 16px;font-size:.95rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;">✅ Pagar</button>`:''}
+          <button onclick="eliminarPago(${p.id})" style="background:#fee2e2;color:#dc2626;border:none;border-radius:12px;padding:8px 12px;font-size:.85rem;cursor:pointer;font-family:'Nunito',sans-serif;">🗑️</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function marcarPago(id) {
+  const p = estado.pagos.find(x=>x.id===id);
+  if(p) { p.pagado = true; guardarDatos(); actualizarBadges(); renderPagos(); toast('✅ Pago registrado'); hablar('Muy bien, pago registrado.'); vibrar(); }
+}
+
+function eliminarPago(id) {
+  estado.pagos = estado.pagos.filter(p=>p.id!==id);
+  guardarDatos(); actualizarBadges(); renderPagos(); toast('Pago eliminado');
+}
+
+function guardarPago() {
+  const tipo = document.getElementById('pago-tipo').value;
+  const monto = document.getElementById('pago-monto').value.trim();
+  const fecha = document.getElementById('pago-fecha').value;
+  if(!fecha) { toast('⚠️ Ingresá la fecha de vencimiento'); return; }
+  estado.pagos.push({ id:Date.now(), tipo, monto:monto||'—', fecha, pagado:false });
+  guardarDatos(); cerrarForm('pago'); actualizarBadges(); renderPagos();
+  toast(`💰 ${tipo} guardado`);
+}
+
+// ── CUMPLEAÑOS ────────────────────────────────────────────
+function renderCumples() {
+  const lista = document.getElementById('lista-cumples');
+  if(!estado.cumples.length) {
+    lista.innerHTML = '<div style="text-align:center;color:#aaa;padding:30px;font-size:1.1rem">No hay cumpleaños cargados</div>';
+    return;
+  }
+  const hoy = new Date();
+  lista.innerHTML = estado.cumples.map(c => {
+    const f = new Date(c.fecha+'T12:00:00');
+    const cumpleEsteAnio = new Date(hoy.getFullYear(), f.getMonth(), f.getDate());
+    const esHoy = cumpleEsteAnio.toDateString()===hoy.toDateString();
+    const diasFaltan = Math.ceil((cumpleEsteAnio-hoy)/(1000*60*60*24));
+    const edad = hoy.getFullYear() - f.getFullYear();
+    return `<div class="item-card" style="border-color:${esHoy?'var(--amarillo)':'var(--rosa)'}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="item-titulo">🎂 ${c.nombre}</div>
+          <div class="item-detalle">${c.relacion}</div>
+          <div class="item-hora">${formatFecha(c.fecha)}</div>
+          ${esHoy?`<div style="color:var(--amarillo);font-weight:900;font-size:1.1rem;margin-top:6px">🎉 ¡Cumple HOY! ${edad} años</div>`:
+            diasFaltan > 0 && diasFaltan <= 7 ? `<div style="color:var(--rosa);font-weight:800;margin-top:6px">📅 Faltan ${diasFaltan} días</div>`:''}
+        </div>
+        <button onclick="eliminarCumple(${c.id})" style="background:#fee2e2;color:#dc2626;border:none;border-radius:12px;padding:10px;font-size:.9rem;cursor:pointer;font-family:'Nunito',sans-serif;">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function guardarCumple() {
+  const nombre = document.getElementById('cumple-nombre').value.trim();
+  if(!nombre) { toast('⚠️ Ingresá el nombre'); return; }
+  estado.cumples.push({
+    id:Date.now(), nombre,
+    relacion: document.getElementById('cumple-relacion').value.trim() || '—',
+    fecha: document.getElementById('cumple-fecha').value
+  });
+  guardarDatos(); cerrarForm('cumple'); renderCumples();
+  toast(`🎂 ${nombre} guardado`);
+}
+
+function eliminarCumple(id) {
+  estado.cumples = estado.cumples.filter(c=>c.id!==id);
+  guardarDatos(); renderCumples(); toast('Eliminado');
+}
+
+function verificarCumples() {
+  const hoy = new Date();
+  estado.cumples.forEach(c => {
+    const f = new Date(c.fecha+'T12:00:00');
+    const cumpleHoy = f.getMonth()===hoy.getMonth() && f.getDate()===hoy.getDate();
+    if(cumpleHoy) {
+      setTimeout(()=>{
+        toast(`🎂 Hoy cumple ${c.nombre}!`);
+        hablar(`Ester, hoy es el cumpleaños de ${c.nombre}. ¡Qué lo pase muy bien!`);
+      }, 2500);
+    }
+  });
+}
+
+// ── EMERGENCIA ────────────────────────────────────────────
+function renderEmergencia() {
+  const lista = document.getElementById('lista-emergencia');
+  lista.innerHTML = estado.emergencia.map(e=>`
+    <div class="emergencia-card">
+      <div class="em-icono">${e.icono}</div>
+      <div>
+        <div class="em-nombre">${e.nombre}</div>
+        <div class="em-tel">${e.tel}</div>
+      </div>
+      <a href="tel:${e.tel}" class="btn-llamar">📞</a>
+    </div>
+  `).join('');
+}
+
+// ── CALENDARIO ────────────────────────────────────────────
+let calFecha = new Date();
+
+function renderCalendario() {
+  const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  document.getElementById('cal-mes-titulo').textContent = `${meses[calFecha.getMonth()]} ${calFecha.getFullYear()}`;
+
+  const diasNombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const grid = document.getElementById('cal-grid');
+
+  let html = diasNombres.map(d=>`<div class="cal-dia-nombre">${d}</div>`).join('');
+
+  const primero = new Date(calFecha.getFullYear(), calFecha.getMonth(), 1);
+  const ultimo = new Date(calFecha.getFullYear(), calFecha.getMonth()+1, 0);
+  const hoy = new Date();
+
+  // días en blanco antes del 1
+  for(let i=0;i<primero.getDay();i++) html += '<div class="cal-dia"></div>';
+
+  for(let d=1;d<=ultimo.getDate();d++) {
+    const esHoy = d===hoy.getDate() && calFecha.getMonth()===hoy.getMonth() && calFecha.getFullYear()===hoy.getFullYear();
+    const fechaStr = `${calFecha.getFullYear()}-${(calFecha.getMonth()+1).toString().padStart(2,'0')}-${d.toString().padStart(2,'0')}`;
+    const tieneEvento = tieneEventoFecha(fechaStr);
+    html += `<div class="cal-dia ${esHoy?'hoy':''} ${tieneEvento?'tiene-evento':''}">${d}</div>`;
+  }
+
+  grid.innerHTML = html;
+
+  // Próximos eventos
+  renderProximosEventos();
+}
+
+function tieneEventoFecha(fecha) {
+  if(estado.turnos.some(t=>t.fecha===fecha)) return true;
+  if(estado.pagos.some(p=>p.fecha===fecha && !p.pagado)) return true;
+  const f = new Date(fecha+'T12:00:00');
+  if(estado.cumples.some(c=>{
+    const cf = new Date(c.fecha+'T12:00:00');
+    return cf.getMonth()===f.getMonth() && cf.getDate()===f.getDate();
+  })) return true;
+  return false;
+}
+
+function renderProximosEventos() {
+  const lista = document.getElementById('lista-eventos-cal');
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const eventos = [];
+
+  estado.turnos.forEach(t=>{
+    const f = new Date(t.fecha+'T12:00:00');
+    if(f >= hoy) eventos.push({ fecha:f, texto:`🏥 Turno: ${t.medico} — ${formatFecha(t.fecha)} ${t.hora}` });
+  });
+  estado.pagos.filter(p=>!p.pagado).forEach(p=>{
+    const f = new Date(p.fecha+'T12:00:00');
+    if(f >= hoy) eventos.push({ fecha:f, texto:`💰 Pago: ${p.tipo} ${p.monto} — vence ${formatFecha(p.fecha)}` });
+  });
+  estado.cumples.forEach(c=>{
+    const cf = new Date(c.fecha+'T12:00:00');
+    const este = new Date(hoy.getFullYear(), cf.getMonth(), cf.getDate());
+    if(este >= hoy) eventos.push({ fecha:este, texto:`🎂 Cumpleaños de ${c.nombre} — ${formatFecha(c.fecha)}` });
+  });
+
+  eventos.sort((a,b)=>a.fecha-b.fecha);
+
+  if(!eventos.length) {
+    lista.innerHTML = '<div style="color:#aaa;padding:10px">No hay eventos próximos</div>';
+    return;
+  }
+
+  lista.innerHTML = eventos.slice(0,8).map(e=>`
+    <div class="item-card" style="border-color:var(--azul);padding:14px 18px">
+      <div style="font-size:1rem;font-weight:600">${e.texto}</div>
+    </div>
+  `).join('');
+}
+
+function cambiarMes(dir) {
+  calFecha.setMonth(calFecha.getMonth()+dir);
+  renderCalendario();
+}
+
+// ── FORMULARIOS ───────────────────────────────────────────
+function abrirForm(tipo) {
+  // Limpiar campos
+  document.querySelectorAll(`#form-${tipo} input, #form-${tipo} textarea`).forEach(el=>el.value='');
+  document.getElementById(`form-${tipo}`).classList.add('activo');
+}
+
+function cerrarForm(tipo) {
+  document.getElementById(`form-${tipo}`).classList.remove('activo');
+}
+
+// Cerrar form tocando afuera
+document.querySelectorAll('.form-overlay').forEach(o=>{
+  o.addEventListener('click', function(e){ if(e.target===this) this.classList.remove('activo'); });
+});
+
+// ── ALARMA MEDICACIÓN ─────────────────────────────────────
+let alarmaActivaMedId = null;
+
+function programarAlarma(med) {
+  const ahora = new Date();
+  [med.hora1, med.hora2].filter(Boolean).forEach(hora => {
+    const [h,m] = hora.split(':').map(Number);
+    const alarma = new Date();
+    alarma.setHours(h,m,0,0);
+    if(alarma > ahora) {
+      const diff = alarma - ahora;
+      setTimeout(()=>mostrarAlarma(med), diff);
+    }
+  });
+}
+
+function mostrarAlarma(med) {
+  alarmaActivaMedId = med.id;
+  document.getElementById('alarmaTitulo').textContent = `¡Hora de tu medicamento!`;
+  document.getElementById('alarmaDetalle').textContent = `${med.nombre} — ${med.dosis}`;
+  document.getElementById('alarmaOverlay').classList.add('activo');
+  hablar(`Ester, es hora de tomar el ${med.nombre}.`);
+  vibrar();
+  sonar();
+}
+
+function marcarTomado() {
+  if(alarmaActivaMedId) registrarToma(alarmaActivaMedId, horaActual());
+  document.getElementById('alarmaOverlay').classList.remove('activo');
+}
+
+// ── SONIDO ────────────────────────────────────────────────
+function sonar() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(523, ctx.currentTime);
+    osc.frequency.setValueAtTime(659, ctx.currentTime + 0.15);
+    osc.frequency.setValueAtTime(784, ctx.currentTime + 0.3);
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+    osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.8);
+  } catch(e) {}
+}
+
+function vibrar() {
+  if('vibrate' in navigator) navigator.vibrate([200,100,200]);
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('activo');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('activo'), 2800);
+}
+
+// ── UTILIDADES ────────────────────────────────────────────
+function formatFecha(str) {
+  if(!str) return '—';
+  const [y,m,d] = str.split('-');
+  return `${d}/${m}/${y}`;
+}
+
+// ── PROGRAMAR ALARMAS AL INICIO ───────────────────────────
+function programarTodasLasAlarmas() {
+  estado.medicacion.forEach(m => programarAlarma(m));
+}
+
+// ── INICIALIZAR ───────────────────────────────────────────
+window.addEventListener('load', () => {
+  // Esperar voces cargadas antes del saludo
+  if (speechSynthesis.getVoices().length === 0) {
+    speechSynthesis.addEventListener('voiceschanged', ()=>{}, {once:true});
+  }
+  programarTodasLasAlarmas();
+});
+</script>
+</body>
+</html>
