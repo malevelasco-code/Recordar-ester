@@ -1,1144 +1,1559 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="light" data-size="normal">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
-<meta name="theme-color" content="#e8520a"/>
-<meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
-<meta name="apple-mobile-web-app-title" content="Hola Ester"/>
-<title>Hola Ester 💙</title>
-<link rel="manifest" href="/manifest.json"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#4f46e5"/>
+<meta name="description" content="Test de Inteligencia Cognitiva Adaptativo — Evaluación científica de 5 dominios cognitivos"/>
+<title>CogniTest — Test de Inteligencia Adaptativo</title>
 <style>
-  :root {
-    --naranja: #e8520a;
-    --naranja-claro: #ff7a3d;
-    --naranja-suave: #fff0e8;
-    --amarillo: #fbbf24;
-    --verde: #22c55e;
-    --rojo: #ef4444;
-    --azul: #3b82f6;
-    --violeta: #8b5cf6;
-    --rosa: #ec4899;
-    --fondo: #fff7f0;
-    --texto: #1a0a00;
-    --texto-suave: #6b4423;
-    --blanco: #ffffff;
-    --sombra: 0 8px 32px rgba(232,82,10,0.18);
-    --radio: 24px;
-    --fuente-base: 22px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; font-family: 'Nunito', sans-serif; background: var(--fondo); color: var(--texto); font-size: var(--fuente-base); overflow-x: hidden; }
-
-  /* ── PANTALLA ── */
-  .pantalla { display: none; flex-direction: column; min-height: 100vh; padding: 20px 16px 100px; max-width: 480px; margin: 0 auto; }
-  .pantalla.activa { display: flex; animation: fadeIn .35s ease; }
-  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
-
-  /* ── HEADER ── */
-  .header { text-align: center; margin-bottom: 24px; }
-  .logo { font-family: 'Pacifico', cursive; font-size: 2.4rem; color: var(--naranja); text-shadow: 2px 3px 0 rgba(232,82,10,0.15); }
-  .subtitulo { font-size: 1rem; color: var(--texto-suave); font-weight: 600; margin-top: 2px; }
-
-  /* ── TARJETA PERSONAL ── */
-  .tarjeta-personal {
-    background: linear-gradient(135deg, var(--naranja) 0%, var(--naranja-claro) 100%);
-    border-radius: var(--radio);
-    padding: 24px;
-    color: white;
-    margin-bottom: 28px;
-    box-shadow: var(--sombra);
-    position: relative;
-    overflow: hidden;
-  }
-  .tarjeta-personal::before {
-    content: '💙';
-    position: absolute; right: 20px; top: 16px;
-    font-size: 2.5rem; opacity: .3;
-  }
-  .tarjeta-personal .nombre { font-size: 1.8rem; font-weight: 900; }
-  .tarjeta-personal .dato { font-size: 1rem; opacity: .92; margin-top: 6px; display: flex; align-items: center; gap: 8px; }
-  .tarjeta-personal .dato span { font-size: 1.2em; }
-
-  /* ── GRID PRINCIPAL ── */
-  .grid-main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .grid-main .btn-emergencia { grid-column: 1 / -1; }
-
-  /* ── BOTONES GRANDES ── */
-  .btn-seccion {
-    background: var(--blanco);
-    border: none;
-    border-radius: var(--radio);
-    padding: 22px 16px;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
-    transition: transform .15s, box-shadow .15s;
-    min-height: 120px;
-    width: 100%;
-    position: relative;
-  }
-  .btn-seccion:active { transform: scale(.96); box-shadow: 0 2px 8px rgba(0,0,0,0.10); }
-  .btn-seccion .icono { font-size: 2.8rem; line-height: 1; }
-  .btn-seccion .etiqueta { font-size: 1.05rem; font-weight: 800; color: var(--texto); text-align: center; }
-  .btn-seccion .badge {
-    position: absolute; top: 10px; right: 10px;
-    background: var(--rojo); color: white;
-    border-radius: 50%; width: 26px; height: 26px;
-    font-size: .8rem; font-weight: 900;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .btn-emergencia {
-    background: linear-gradient(135deg, #ef4444, #dc2626) !important;
-    min-height: 90px !important;
-  }
-  .btn-emergencia .etiqueta { color: white !important; font-size: 1.3rem !important; }
-  .btn-emergencia .icono { font-size: 2.4rem !important; }
-
-  /* ── BARRA INFERIOR ── */
-  .nav-bottom {
-    position: fixed; bottom: 0; left: 0; right: 0;
-    background: white;
-    border-top: 2px solid #ffe0cc;
-    display: flex; justify-content: space-around; align-items: center;
-    padding: 8px 0 12px;
-    z-index: 100;
-    max-width: 480px; margin: 0 auto;
-  }
-  .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; padding: 6px 12px; border-radius: 12px; transition: background .15s; }
-  .nav-btn:active { background: var(--naranja-suave); }
-  .nav-btn .nav-icono { font-size: 1.7rem; }
-  .nav-btn .nav-label { font-size: .72rem; font-weight: 700; color: var(--texto-suave); font-family: 'Nunito',sans-serif; }
-  .nav-btn.activo .nav-label { color: var(--naranja); }
-  .nav-btn.activo .nav-icono { filter: drop-shadow(0 0 4px var(--naranja)); }
-
-  /* ── TÍTULOS DE SECCIÓN ── */
-  .titulo-seccion {
-    font-size: 1.7rem; font-weight: 900; color: var(--naranja);
-    margin-bottom: 20px; display: flex; align-items: center; gap: 10px;
-  }
-  .btn-volver {
-    background: var(--naranja-suave); border: none;
-    border-radius: 50%; width: 48px; height: 48px;
-    font-size: 1.4rem; cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    margin-bottom: 20px; flex-shrink: 0;
-  }
-
-  /* ── ITEMS DE LISTA ── */
-  .item-card {
-    background: white; border-radius: 18px;
-    padding: 18px 20px; margin-bottom: 14px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-    border-left: 5px solid var(--naranja);
-  }
-  .item-card .item-titulo { font-size: 1.2rem; font-weight: 800; }
-  .item-card .item-detalle { font-size: .95rem; color: var(--texto-suave); margin-top: 4px; }
-  .item-card .item-hora { font-size: 1.1rem; font-weight: 700; color: var(--naranja); }
-
-  /* ── BOTÓN AGREGAR ── */
-  .btn-agregar {
-    background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
-    color: white; border: none; border-radius: 18px;
-    padding: 18px; width: 100%; font-size: 1.1rem; font-weight: 800;
-    cursor: pointer; box-shadow: var(--sombra);
-    display: flex; align-items: center; justify-content: center; gap: 10px;
-    margin-bottom: 16px;
-    transition: transform .15s;
-    font-family: 'Nunito', sans-serif;
-  }
-  .btn-agregar:active { transform: scale(.97); }
-
-  /* ── FORMULARIO ── */
-  .form-overlay {
-    display: none; position: fixed; inset: 0;
-    background: rgba(0,0,0,.55); z-index: 200;
-    align-items: flex-end; justify-content: center;
-  }
-  .form-overlay.activo { display: flex; animation: slideUp .3s ease; }
-  @keyframes slideUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:none; } }
-  .form-contenido {
-    background: white; border-radius: 28px 28px 0 0;
-    padding: 28px 20px 40px; width: 100%; max-width: 480px;
-    max-height: 85vh; overflow-y: auto;
-  }
-  .form-titulo { font-size: 1.4rem; font-weight: 900; color: var(--naranja); margin-bottom: 20px; }
-  .campo { margin-bottom: 16px; }
-  .campo label { display: block; font-size: 1rem; font-weight: 700; color: var(--texto-suave); margin-bottom: 6px; }
-  .campo input, .campo select, .campo textarea {
-    width: 100%; padding: 14px 16px;
-    border: 2px solid #ffe0cc; border-radius: 14px;
-    font-size: 1.05rem; font-family: 'Nunito', sans-serif;
-    background: var(--naranja-suave);
-    outline: none; color: var(--texto);
-    transition: border-color .2s;
-  }
-  .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--naranja); }
-  .campo textarea { resize: none; height: 90px; }
-  .form-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
-  .btn-cancelar {
-    background: #f5f5f5; border: none; border-radius: 14px;
-    padding: 16px; font-size: 1rem; font-weight: 700;
-    cursor: pointer; font-family: 'Nunito', sans-serif;
-  }
-  .btn-guardar {
-    background: linear-gradient(135deg, var(--naranja), var(--naranja-claro));
-    color: white; border: none; border-radius: 14px;
-    padding: 16px; font-size: 1rem; font-weight: 800;
-    cursor: pointer; font-family: 'Nunito', sans-serif;
-  }
-
-  /* ── ALARMA MODAL ── */
-  .alarma-overlay {
-    display: none; position: fixed; inset: 0;
-    background: rgba(232,82,10,.92); z-index: 300;
-    flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 30px;
-  }
-  .alarma-overlay.activo { display: flex; animation: pulso .6s ease infinite alternate; }
-  @keyframes pulso { from { background: rgba(232,82,10,.9); } to { background: rgba(255,122,61,.95); } }
-  .alarma-icono { font-size: 5rem; margin-bottom: 16px; }
-  .alarma-titulo { font-size: 2rem; font-weight: 900; color: white; margin-bottom: 10px; }
-  .alarma-detalle { font-size: 1.2rem; color: rgba(255,255,255,.9); margin-bottom: 30px; }
-  .btn-tomado {
-    background: white; color: var(--naranja); border: none;
-    border-radius: 20px; padding: 20px 50px;
-    font-size: 1.4rem; font-weight: 900;
-    cursor: pointer; font-family: 'Nunito', sans-serif;
-    box-shadow: 0 4px 20px rgba(0,0,0,.2);
-  }
-
-  /* ── EMERGENCIA ── */
-  .emergencia-card {
-    background: white; border-radius: 20px;
-    padding: 20px; margin-bottom: 14px;
-    border: 3px solid var(--rojo);
-    display: flex; align-items: center; gap: 16px;
-  }
-  .emergencia-card .em-icono { font-size: 2.5rem; }
-  .emergencia-card .em-nombre { font-size: 1.2rem; font-weight: 800; }
-  .emergencia-card .em-tel { font-size: 1rem; color: var(--texto-suave); }
-  .btn-llamar {
-    background: var(--verde); color: white; border: none;
-    border-radius: 50%; width: 56px; height: 56px;
-    font-size: 1.5rem; cursor: pointer; margin-left: auto;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-
-  /* ── CALENDARIO ── */
-  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 20px; }
-  .cal-dia-nombre { text-align: center; font-size: .8rem; font-weight: 700; color: var(--texto-suave); padding: 6px 0; }
-  .cal-dia {
-    text-align: center; padding: 10px 4px;
-    border-radius: 12px; font-size: 1rem; font-weight: 600;
-    cursor: pointer; min-height: 42px;
-    display: flex; align-items: center; justify-content: center;
-    flex-direction: column;
-  }
-  .cal-dia:active { background: var(--naranja-suave); }
-  .cal-dia.hoy { background: var(--naranja); color: white; font-weight: 900; }
-  .cal-dia.tiene-evento::after { content: '●'; font-size: .5rem; color: var(--naranja); display: block; }
-  .cal-dia.hoy.tiene-evento::after { color: white; }
-  .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-  .cal-mes { font-size: 1.3rem; font-weight: 800; }
-  .cal-btn { background: var(--naranja-suave); border: none; border-radius: 12px; padding: 8px 14px; font-size: 1.2rem; cursor: pointer; }
-
-  /* ── ESTADO PAGO ── */
-  .badge-estado {
-    display: inline-flex; align-items: center; gap: 4px;
-    padding: 4px 12px; border-radius: 20px;
-    font-size: .9rem; font-weight: 700; margin-top: 6px;
-  }
-  .badge-pendiente { background: #fef3c7; color: #92400e; }
-  .badge-pagado { background: #dcfce7; color: #166534; }
-
-  /* ── HISTORIAL ── */
-  .historial-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px; background: #f9fafb;
-    border-radius: 12px; margin-bottom: 8px;
-    font-size: .95rem;
-  }
-
-  /* ── TOAST ── */
-  .toast {
-    position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
-    background: #1a0a00; color: white;
-    padding: 14px 24px; border-radius: 14px;
-    font-size: 1rem; font-weight: 700;
-    z-index: 400; display: none;
-    white-space: nowrap;
-  }
-  .toast.activo { display: block; animation: fadeIn .3s ease; }
-
-  /* ── SALUDO VOZ ── */
-  .saludo-overlay {
-    display: none; position: fixed; inset: 0;
-    background: linear-gradient(160deg, var(--naranja) 0%, #ff9a5c 100%);
-    z-index: 500; flex-direction: column;
-    align-items: center; justify-content: center;
-    text-align: center; padding: 40px;
-  }
-  .saludo-overlay.activo { display: flex; }
-  .saludo-corazon { font-size: 5rem; animation: latido 1s ease infinite; }
-  @keyframes latido { 0%,100%{transform:scale(1);} 50%{transform:scale(1.15);} }
-  .saludo-texto { font-size: 1.6rem; font-weight: 800; color: white; margin: 20px 0; line-height: 1.4; }
-  .saludo-btn {
-    background: white; color: var(--naranja); border: none;
-    border-radius: 20px; padding: 18px 48px;
-    font-size: 1.2rem; font-weight: 900;
-    cursor: pointer; font-family: 'Nunito', sans-serif;
-    box-shadow: 0 6px 24px rgba(0,0,0,.15);
-    margin-top: 10px;
-  }
-
-  /* ── DATOS MÉDICOS ── */
-  .dato-medico {
-    background: #fff0f0; border-radius: 14px;
-    padding: 14px 18px; margin-bottom: 10px;
-    border-left: 4px solid var(--rojo);
-  }
-  .dato-medico .dm-label { font-size: .9rem; font-weight: 700; color: var(--texto-suave); }
-  .dato-medico .dm-valor { font-size: 1.1rem; font-weight: 800; }
+:root{
+  --bg:#f5f7ff;--surface:#fff;--surface2:#eef0ff;--border:#dde2f0;
+  --primary:#4f46e5;--primary-d:#3730a3;--primary-l:#a5b4fc;
+  --accent:#0891b2;--success:#059669;--warning:#d97706;--danger:#dc2626;
+  --text:#111827;--muted:#6b7280;--shadow:0 4px 24px rgba(79,70,229,.1);
+  --r:16px;--font:18px;
+  --d1:#7c3aed;--d2:#dc2626;--d3:#2563eb;--d4:#059669;--d5:#d97706;
+}
+[data-theme=dark]{
+  --bg:#0f172a;--surface:#1e293b;--surface2:#263448;--border:#334155;
+  --primary:#818cf8;--primary-d:#a5b4fc;--primary-l:#4f46e5;
+  --text:#f1f5f9;--muted:#94a3b8;--shadow:0 4px 24px rgba(0,0,0,.4);
+}
+[data-size=large]{--font:22px;}
+[data-size=xlarge]{--font:27px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:var(--font);scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;padding-top:56px;}
+.screen{display:none;min-height:calc(100vh - 56px);padding:24px 16px 40px;animation:fadeIn .3s ease;}
+.screen.active{display:flex;flex-direction:column;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* TOPBAR */
+.topbar{position:fixed;top:0;left:0;right:0;height:56px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 20px;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,.07);}
+.topbar-logo{font-weight:800;font-size:1.1rem;color:var(--primary);letter-spacing:-.02em;}
+.topbar-logo span{color:var(--accent);}
+.topbar-actions{display:flex;gap:8px;}
+.icon-btn{width:36px;height:36px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:all .2s;color:var(--text);}
+.icon-btn:hover{background:var(--border);}
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;transition:all .2s;border:none;text-decoration:none;font-family:inherit;}
+.btn-primary{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;box-shadow:0 4px 20px rgba(79,70,229,.3);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,70,229,.4);}
+.btn-primary:active{transform:translateY(0);}
+.btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary);}
+.btn-outline:hover{background:var(--surface2);}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--surface2);}
+.btn-lg{padding:17px 40px;font-size:1.1rem;border-radius:16px;}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;}
+/* WELCOME */
+#welcome{align-items:center;justify-content:center;text-align:center;padding:40px 16px;}
+.hero-badge{display:inline-block;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;padding:5px 16px;border-radius:100px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;}
+.hero-title{font-size:2.8rem;font-weight:900;color:var(--primary);margin-bottom:8px;line-height:1.1;letter-spacing:-.03em;}
+.hero-sub{font-size:1rem;color:var(--muted);margin-bottom:40px;max-width:480px;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;max-width:620px;margin-bottom:40px;width:100%;}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;text-align:center;box-shadow:var(--shadow);}
+.feature-card .ico{font-size:1.8rem;margin-bottom:8px;}
+.feature-card .lbl{font-size:.75rem;font-weight:600;color:var(--muted);}
+.feature-card .val{font-size:.95rem;font-weight:700;color:var(--text);}
+/* INSTRUCTIONS */
+#instructions{max-width:680px;margin:0 auto;}
+.screen-title{font-size:1.8rem;font-weight:900;color:var(--primary);margin-bottom:6px;letter-spacing:-.02em;}
+.screen-desc{color:var(--muted);margin-bottom:28px;}
+.instr-list{display:flex;flex-direction:column;gap:14px;margin-bottom:28px;}
+.instr-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:18px;display:flex;gap:14px;box-shadow:var(--shadow);}
+.instr-ico{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+.instr-text strong{display:block;margin-bottom:3px;font-weight:700;}
+.instr-text span{font-size:.88rem;color:var(--muted);}
+.domains-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:24px;}
+.domain-chip{background:var(--surface);border-radius:10px;padding:12px 14px;border:1px solid var(--border);border-left:4px solid;}
+.domain-chip .dname{font-size:.85rem;font-weight:700;}
+.domain-chip .ddesc{font-size:.75rem;color:var(--muted);}
+.timer-table{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:24px;}
+.timer-table th,.timer-table td{padding:10px 16px;text-align:left;font-size:.88rem;border-bottom:1px solid var(--border);}
+.timer-table th{background:var(--surface2);font-weight:700;color:var(--muted);}
+.timer-table tr:last-child td{border-bottom:none;}
+/* SETTINGS */
+#settings{max-width:520px;margin:0 auto;}
+.settings-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:16px;box-shadow:var(--shadow);}
+.settings-card h3{margin-bottom:14px;font-size:.95rem;font-weight:700;}
+.toggle-group{display:flex;gap:8px;flex-wrap:wrap;}
+.tog-btn{padding:8px 16px;border-radius:8px;border:2px solid var(--border);background:transparent;cursor:pointer;font-size:.9rem;font-weight:600;color:var(--text);transition:all .2s;font-family:inherit;}
+.tog-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;}
+/* COUNTDOWN */
+#countdown{align-items:center;justify-content:center;text-align:center;gap:16px;}
+.cd-num{font-size:7rem;font-weight:900;color:var(--primary);animation:cdPop .8s ease;line-height:1;}
+@keyframes cdPop{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+.cd-lbl{font-size:1.1rem;color:var(--muted);}
+/* QUESTION SCREEN */
+#question-screen{max-width:720px;margin:0 auto;}
+.q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
+.q-meta{display:flex;align-items:center;gap:10px;}
+.q-num{font-size:.82rem;color:var(--muted);font-weight:600;}
+.domain-badge{padding:4px 12px;border-radius:100px;font-size:.72rem;font-weight:700;color:#fff;}
+.diff-dots{display:flex;gap:3px;}
+.dd{width:8px;height:8px;border-radius:50%;background:var(--border);}
+.dd.on{background:var(--warning);}
+.timer-wrap{display:flex;align-items:center;gap:10px;}
+.tbar-outer{width:110px;height:8px;border-radius:4px;background:var(--border);overflow:hidden;}
+.tbar-inner{height:100%;border-radius:4px;background:var(--success);transition:background .5s;}
+.tbar-inner.warn{background:var(--warning);}
+.tbar-inner.danger{background:var(--danger);}
+.tcount{font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;min-width:26px;text-align:right;}
+.tcount.warn{color:var(--warning);}
+.tcount.danger{color:var(--danger);animation:blink .6s infinite;}
+@keyframes blink{50%{opacity:.4}}
+.progress-outer{height:4px;background:var(--border);border-radius:2px;margin-bottom:20px;overflow:hidden;}
+.progress-inner{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:2px;transition:width .5s ease;}
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px;margin-bottom:18px;box-shadow:var(--shadow);}
+.q-text{font-size:1.1rem;font-weight:600;line-height:1.65;margin-bottom:20px;}
+.visual-wrap{width:100%;max-width:380px;margin:0 auto 20px;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface2);}
+.visual-wrap canvas{display:block;width:100%;}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.opt-btn{background:var(--surface2);border:2px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;text-align:center;font-size:.98rem;font-weight:600;color:var(--text);transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:58px;justify-content:center;font-family:inherit;position:relative;}
+.opt-btn:hover:not(:disabled){border-color:var(--primary);background:var(--surface);transform:translateY(-2px);box-shadow:var(--shadow);}
+.opt-btn:disabled{cursor:default;}
+.opt-btn.correct{border-color:var(--success)!important;background:rgba(5,150,105,.12)!important;color:var(--success)!important;}
+.opt-btn.incorrect{border-color:var(--danger)!important;background:rgba(220,38,38,.12)!important;color:var(--danger)!important;}
+.opt-letter{width:22px;height:22px;border-radius:50%;background:var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;flex-shrink:0;}
+.opt-btn canvas{display:block;max-width:100%;pointer-events:none;}
+/* DOMAIN BREAK */
+#domain-break{align-items:center;justify-content:center;text-align:center;gap:20px;}
+.break-title{font-size:1.6rem;font-weight:800;color:var(--primary);}
+.break-desc{color:var(--muted);}
+.break-score-ring{width:140px;height:140px;margin:0 auto;}
+/* RESULTS */
+#results{max-width:720px;margin:0 auto;}
+.results-hero{text-align:center;padding:32px 0;}
+.iq-ring-wrap{position:relative;width:200px;height:200px;margin:0 auto 16px;}
+.iq-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:2.8rem;font-weight:900;color:var(--primary);line-height:1;}
+.iq-lbl{font-size:.8rem;color:var(--muted);margin-top:2px;}
+.iq-class{font-size:1.4rem;font-weight:800;margin-top:6px;}
+.iq-pct{font-size:.9rem;color:var(--muted);margin-top:4px;}
+.rel-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:100px;font-size:.78rem;font-weight:700;margin:12px 0;}
+.rel-high{background:rgba(5,150,105,.15);color:var(--success);}
+.rel-med{background:rgba(217,119,6,.15);color:var(--warning);}
+.rel-low{background:rgba(220,38,38,.15);color:var(--danger);}
+.res-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin-bottom:18px;box-shadow:var(--shadow);}
+.res-card h3{margin-bottom:16px;font-size:1rem;font-weight:700;color:var(--primary);}
+.domain-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.domain-row:last-child{margin-bottom:0;}
+.drow-name{width:150px;font-size:.83rem;font-weight:600;flex-shrink:0;}
+.drow-bar-outer{flex:1;height:10px;background:var(--border);border-radius:5px;overflow:hidden;}
+.drow-bar-inner{height:100%;border-radius:5px;transition:width 1s ease;}
+.drow-num{font-weight:700;font-size:.88rem;min-width:38px;text-align:right;}
+.radar-wrap{display:flex;justify-content:center;}
+.radar-wrap canvas{display:block;}
+.rpt-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.rpt-li{padding:8px 12px;border-radius:8px;font-size:.88rem;}
+.rpt-str{background:rgba(5,150,105,.1);color:var(--success);border-left:3px solid var(--success);}
+.rpt-wk{background:rgba(220,38,38,.1);color:var(--danger);border-left:3px solid var(--danger);}
+.rpt-rec{background:var(--surface2);border-left:3px solid var(--primary);color:var(--text);}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;}
+.stat-box{background:var(--surface2);border-radius:12px;padding:14px;text-align:center;}
+.stat-box .sv{font-size:1.4rem;font-weight:900;color:var(--primary);}
+.stat-box .sl{font-size:.75rem;color:var(--muted);font-weight:600;}
+/* FEEDBACK FLASH */
+.feedback-flash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:300;pointer-events:none;opacity:0;transition:opacity .05s;}
+.feedback-flash.show{opacity:1;}
+.ff-icon{font-size:5rem;animation:ffPop .6s ease forwards;}
+@keyframes ffPop{0%{transform:scale(0);opacity:0}40%{transform:scale(1.3);opacity:1}80%{transform:scale(1);opacity:1}100%{transform:scale(.7);opacity:0}}
+/* MOBILE */
+@media(max-width:520px){
+  .hero-title{font-size:2rem;}
+  .options-grid{grid-template-columns:1fr;}
+  .domain-name{width:100px;}
+  .q-card{padding:18px;}
+  .drow-name{width:110px;}
+}
+/* PRINT */
+@media print{
+  .topbar,.btn-row,.no-print{display:none!important;}
+  body{background:#fff;color:#000;padding-top:0;}
+  .screen.active{padding:0;}
+  .res-card{box-shadow:none;border:1px solid #ccc;}
+}
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════
-     SALUDO DE VOZ
-══════════════════════════════════════════ -->
-<div class="saludo-overlay activo" id="saludoOverlay">
-  <div class="saludo-corazon">💙</div>
-  <div class="saludo-texto">Hola Ester,<br>espero que tengas<br>un hermoso día.<br>Estoy acá para acompañarte.</div>
-  <button class="saludo-btn" onclick="cerrarSaludo()">¡Hola! Entrar ✨</button>
-</div>
-
-<!-- ══════════════════════════════════════════
-     ALARMA DE MEDICACIÓN
-══════════════════════════════════════════ -->
-<div class="alarma-overlay" id="alarmaOverlay">
-  <div class="alarma-icono">💊</div>
-  <div class="alarma-titulo" id="alarmaTitulo">¡Hora de tu medicamento!</div>
-  <div class="alarma-detalle" id="alarmaDetalle">Losartán 50mg</div>
-  <button class="btn-tomado" onclick="marcarTomado()">✅ Ya lo tomé</button>
-</div>
-
-<!-- ══════════════════════════════════════════
-     PANTALLA: INICIO
-══════════════════════════════════════════ -->
-<div class="pantalla activa" id="p-inicio">
-  <div class="header">
-    <div class="logo">Hola Ester 💙</div>
-    <div class="subtitulo">Tu asistente con mucho cariño</div>
-  </div>
-
-  <!-- Tarjeta personal -->
-  <div class="tarjeta-personal">
-    <div class="nombre" id="tp-nombre">Ester González</div>
-    <div class="dato"><span>🎂</span> <span id="tp-nacimiento">15/03/1952</span></div>
-    <div class="dato"><span>🪪</span> <span id="tp-dni">12.345.678</span></div>
-    <div class="dato"><span>📱</span> <span id="tp-cel">+54 9 11 1234-5678</span></div>
-  </div>
-
-  <!-- Grid de secciones -->
-  <div class="grid-main">
-    <button class="btn-seccion" onclick="ir('p-medicacion')">
-      <div class="icono">💊</div>
-      <div class="etiqueta">Medicación</div>
-      <div class="badge" id="badge-med" style="display:none">0</div>
-    </button>
-    <button class="btn-seccion" onclick="ir('p-calendario')">
-      <div class="icono">📅</div>
-      <div class="etiqueta">Calendario</div>
-    </button>
-    <button class="btn-seccion" onclick="ir('p-turnos')">
-      <div class="icono">🏥</div>
-      <div class="etiqueta">Turnos Médicos</div>
-    </button>
-    <button class="btn-seccion" onclick="ir('p-pagos')">
-      <div class="icono">💰</div>
-      <div class="etiqueta">Pagos</div>
-      <div class="badge" id="badge-pagos" style="display:none">0</div>
-    </button>
-    <button class="btn-seccion" onclick="ir('p-cumples')">
-      <div class="icono">🎂</div>
-      <div class="etiqueta">Cumpleaños</div>
-    </button>
-    <button class="btn-seccion btn-emergencia" onclick="ir('p-emergencia')">
-      <div class="icono">🆘</div>
-      <div class="etiqueta">EMERGENCIA</div>
-    </button>
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-logo">Cogni<span>Test</span></div>
+  <div class="topbar-actions">
+    <button class="icon-btn" id="btn-dark" title="Modo oscuro">🌙</button>
+    <button class="icon-btn" id="btn-font" title="Tamaño de letra">Aa</button>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════
-     PANTALLA: MEDICACIÓN
-══════════════════════════════════════════ -->
-<div class="pantalla" id="p-medicacion">
-  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
-  <div class="titulo-seccion">💊 Medicación</div>
-  <button class="btn-agregar" onclick="abrirForm('med')">+ Agregar medicamento</button>
-  <div id="lista-medicacion"></div>
-  <div class="titulo-seccion" style="font-size:1.2rem;margin-top:8px">📋 Historial del día</div>
-  <div id="historial-med"></div>
+<!-- FEEDBACK FLASH -->
+<div class="feedback-flash" id="feedback-flash">
+  <span class="ff-icon" id="ff-icon"></span>
 </div>
 
-<!-- ══════════════════════════════════════════
-     PANTALLA: CALENDARIO
-══════════════════════════════════════════ -->
-<div class="pantalla" id="p-calendario">
-  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
-  <div class="titulo-seccion">📅 Calendario</div>
-  <div class="cal-nav">
-    <button class="cal-btn" onclick="cambiarMes(-1)">◀</button>
-    <div class="cal-mes" id="cal-mes-titulo"></div>
-    <button class="cal-btn" onclick="cambiarMes(1)">▶</button>
+<!-- ====== SCREEN 1: WELCOME ====== -->
+<section class="screen active" id="welcome">
+  <div class="hero-badge">Test Cognitivo Científico</div>
+  <h1 class="hero-title">CogniTest</h1>
+  <p class="hero-sub">Evaluación adaptativa de inteligencia en 5 dominios cognitivos. Diseñada para personas de 30 a 80 años.</p>
+
+  <div class="features-grid">
+    <div class="feature-card"><div class="ico">🧠</div><div class="lbl">Preguntas</div><div class="val">30 adaptativas</div></div>
+    <div class="feature-card"><div class="ico">⏱️</div><div class="lbl">Duración</div><div class="val">~15 minutos</div></div>
+    <div class="feature-card"><div class="ico">📊</div><div class="lbl">Dominios</div><div class="val">5 áreas</div></div>
+    <div class="feature-card"><div class="ico">🏆</div><div class="lbl">Resultado</div><div class="val">IQ estimado</div></div>
   </div>
-  <div class="cal-grid" id="cal-grid"></div>
-  <div class="titulo-seccion" style="font-size:1.2rem;margin-top:4px">Próximos eventos</div>
-  <div id="lista-eventos-cal"></div>
-</div>
 
-<!-- ══════════════════════════════════════════
-     PANTALLA: TURNOS MÉDICOS
-══════════════════════════════════════════ -->
-<div class="pantalla" id="p-turnos">
-  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
-  <div class="titulo-seccion">🏥 Turnos Médicos</div>
-  <button class="btn-agregar" onclick="abrirForm('turno')">+ Agregar turno</button>
-  <div id="lista-turnos"></div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     PANTALLA: PAGOS
-══════════════════════════════════════════ -->
-<div class="pantalla" id="p-pagos">
-  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
-  <div class="titulo-seccion">💰 Pagos</div>
-  <button class="btn-agregar" onclick="abrirForm('pago')">+ Agregar pago</button>
-  <div id="lista-pagos"></div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     PANTALLA: CUMPLEAÑOS
-══════════════════════════════════════════ -->
-<div class="pantalla" id="p-cumples">
-  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
-  <div class="titulo-seccion">🎂 Cumpleaños</div>
-  <button class="btn-agregar" onclick="abrirForm('cumple')">+ Agregar cumpleaños</button>
-  <div id="lista-cumples"></div>
-</div>
-
-<!-- ══════════════════════════════════════════
-     PANTALLA: EMERGENCIA
-══════════════════════════════════════════ -->
-<div class="pantalla" id="p-emergencia">
-  <button class="btn-volver" onclick="ir('p-inicio')">◀</button>
-  <div class="titulo-seccion" style="color:var(--rojo)">🆘 Emergencia</div>
-  <div id="lista-emergencia"></div>
-  <div style="margin-top:20px">
-    <div class="titulo-seccion" style="font-size:1.2rem">Mis datos médicos</div>
-    <div class="dato-medico"><div class="dm-label">Grupo sanguíneo</div><div class="dm-valor" id="em-sangre">A+</div></div>
-    <div class="dato-medico"><div class="dm-label">Alergias</div><div class="dm-valor" id="em-alergias">Ninguna conocida</div></div>
-    <div class="dato-medico"><div class="dm-label">Medicamentos actuales</div><div class="dm-valor" id="em-meds">Ver sección Medicación</div></div>
-    <div class="dato-medico"><div class="dm-label">Médico de cabecera</div><div class="dm-valor" id="em-medico">Dr. García — 011 4444-5555</div></div>
+  <div class="btn-row" style="justify-content:center;">
+    <button class="btn btn-primary btn-lg" onclick="showScreen('instructions')">Comenzar Test →</button>
+    <button class="btn btn-ghost btn-lg" onclick="showScreen('settings')">⚙ Ajustes</button>
   </div>
-</div>
+</section>
 
-<!-- ══════════════════════════════════════════
-     NAVEGACIÓN INFERIOR
-══════════════════════════════════════════ -->
-<nav class="nav-bottom">
-  <button class="nav-btn activo" id="nav-inicio" onclick="ir('p-inicio')">
-    <div class="nav-icono">🏠</div>
-    <div class="nav-label">Inicio</div>
-  </button>
-  <button class="nav-btn" id="nav-medicacion" onclick="ir('p-medicacion')">
-    <div class="nav-icono">💊</div>
-    <div class="nav-label">Medicación</div>
-  </button>
-  <button class="nav-btn" id="nav-calendario" onclick="ir('p-calendario')">
-    <div class="nav-icono">📅</div>
-    <div class="nav-label">Calendario</div>
-  </button>
-  <button class="nav-btn" id="nav-emergencia" onclick="ir('p-emergencia')">
-    <div class="nav-icono">🆘</div>
-    <div class="nav-label">Emergencia</div>
-  </button>
-</nav>
+<!-- ====== SCREEN 2: INSTRUCTIONS ====== -->
+<section class="screen" id="instructions">
+  <div style="max-width:680px;margin:0 auto;width:100%;">
+    <h2 class="screen-title">Cómo funciona</h2>
+    <p class="screen-desc">Lee estas instrucciones antes de comenzar.</p>
 
-<!-- ══════════════════════════════════════════
-     FORMULARIOS
-══════════════════════════════════════════ -->
+    <div class="instr-list">
+      <div class="instr-card">
+        <div class="instr-ico" style="background:rgba(79,70,229,.1);">🎯</div>
+        <div class="instr-text"><strong>30 preguntas adaptativas</strong><span>El nivel de dificultad se ajusta a tu rendimiento. 3 aciertos consecutivos = sube dificultad. 2 errores consecutivos = baja dificultad.</span></div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-ico" style="background:rgba(217,119,6,.1);">⏱️</div>
+        <div class="instr-text"><strong>Temporizador por pregunta</strong><span>Cada pregunta tiene un tiempo límite según su dificultad. Si el tiempo termina, se registra como incorrecta.</span></div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-ico" style="background:rgba(5,150,105,.1);">📐</div>
+        <div class="instr-text"><strong>5 dominios cognitivos</strong><span>Secuencias, Lógica, Verbal, Numérico y Espacial. Recibirás puntuación en cada dominio.</span></div>
+      </div>
+      <div class="instr-card">
+        <div class="instr-ico" style="background:rgba(8,145,178,.1);">📄</div>
+        <div class="instr-text"><strong>Informe personalizado</strong><span>Al terminar verás tu IQ estimado, gráfico radar y recomendaciones personalizadas.</span></div>
+      </div>
+    </div>
 
-<!-- FORM MEDICACIÓN -->
-<div class="form-overlay" id="form-med">
-  <div class="form-contenido">
-    <div class="form-titulo">💊 Nuevo medicamento</div>
-    <div class="campo"><label>Nombre del medicamento</label><input id="med-nombre" placeholder="Ej: Losartán"/></div>
-    <div class="campo"><label>Dosis</label><input id="med-dosis" placeholder="Ej: 50mg"/></div>
-    <div class="campo"><label>Horario (primer toma)</label><input id="med-hora1" type="time"/></div>
-    <div class="campo"><label>Horario (segunda toma, opcional)</label><input id="med-hora2" type="time"/></div>
-    <div class="campo"><label>Indicaciones</label><textarea id="med-indicaciones" placeholder="Ej: Tomar con agua, antes de comer"></textarea></div>
-    <div class="form-btns">
-      <button class="btn-cancelar" onclick="cerrarForm('med')">Cancelar</button>
-      <button class="btn-guardar" onclick="guardarMed()">Guardar 💾</button>
+    <table class="timer-table" style="width:100%">
+      <thead><tr><th>Nivel</th><th>Dificultad</th><th>Tiempo</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Muy fácil</td><td>30 s</td></tr>
+        <tr><td>2</td><td>Fácil</td><td>25 s</td></tr>
+        <tr><td>3</td><td>Medio</td><td>20 s</td></tr>
+        <tr><td>4</td><td>Difícil</td><td>15 s</td></tr>
+        <tr><td>5</td><td>Muy difícil</td><td>10 s</td></tr>
+      </tbody>
+    </table>
+
+    <h3 style="margin-bottom:12px;font-size:1rem;font-weight:700;">Dominios evaluados</h3>
+    <div class="domains-grid" style="margin-bottom:24px;">
+      <div class="domain-chip" style="border-left-color:var(--d1)"><div class="dname">Secuencias y Patrones</div><div class="ddesc">Series numéricas y visuales</div></div>
+      <div class="domain-chip" style="border-left-color:var(--d2)"><div class="dname">Lógica Abstracta</div><div class="ddesc">Razonamiento y deducciones</div></div>
+      <div class="domain-chip" style="border-left-color:var(--d3)"><div class="dname">Comprensión Verbal</div><div class="ddesc">Vocabulario y analogías</div></div>
+      <div class="domain-chip" style="border-left-color:var(--d4)"><div class="dname">Razonamiento Numérico</div><div class="ddesc">Cálculo y problemas</div></div>
+      <div class="domain-chip" style="border-left-color:var(--d5)"><div class="dname">Inteligencia Espacial</div><div class="ddesc">Matrices y rotaciones</div></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary btn-lg" onclick="startTest()">¡Empezar Test! →</button>
+      <button class="btn btn-ghost" onclick="showScreen('welcome')">← Volver</button>
     </div>
   </div>
-</div>
+</section>
 
-<!-- FORM TURNO -->
-<div class="form-overlay" id="form-turno">
-  <div class="form-contenido">
-    <div class="form-titulo">🏥 Nuevo turno médico</div>
-    <div class="campo"><label>Médico / Especialista</label><input id="turno-medico" placeholder="Ej: Dr. García - Cardiología"/></div>
-    <div class="campo"><label>Dirección</label><input id="turno-dir" placeholder="Ej: Av. Corrientes 1234"/></div>
-    <div class="campo"><label>Teléfono</label><input id="turno-tel" placeholder="Ej: 011 4444-5555" type="tel"/></div>
-    <div class="campo"><label>Fecha</label><input id="turno-fecha" type="date"/></div>
-    <div class="campo"><label>Horario</label><input id="turno-hora" type="time"/></div>
-    <div class="campo"><label>Notas</label><textarea id="turno-notas" placeholder="Ej: Llevar estudios anteriores"></textarea></div>
-    <div class="form-btns">
-      <button class="btn-cancelar" onclick="cerrarForm('turno')">Cancelar</button>
-      <button class="btn-guardar" onclick="guardarTurno()">Guardar 💾</button>
+<!-- ====== SCREEN 3: SETTINGS ====== -->
+<section class="screen" id="settings">
+  <div style="max-width:520px;margin:0 auto;width:100%;">
+    <h2 class="screen-title">Ajustes de accesibilidad</h2>
+    <p class="screen-desc">Personaliza la experiencia para mayor comodidad.</p>
+
+    <div class="settings-card">
+      <h3>Tamaño de letra</h3>
+      <div class="toggle-group">
+        <button class="tog-btn active" data-size="normal" onclick="setSize(this)">Normal</button>
+        <button class="tog-btn" data-size="large" onclick="setSize(this)">Grande</button>
+        <button class="tog-btn" data-size="xlarge" onclick="setSize(this)">Muy grande</button>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <h3>Modo visual</h3>
+      <div class="toggle-group">
+        <button class="tog-btn active" data-theme="light" onclick="setTheme(this)">☀️ Claro</button>
+        <button class="tog-btn" data-theme="dark" onclick="setTheme(this)">🌙 Oscuro</button>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="showScreen('instructions')">Guardar y continuar →</button>
+      <button class="btn btn-ghost" onclick="showScreen('welcome')">← Volver</button>
     </div>
   </div>
-</div>
+</section>
 
-<!-- FORM PAGO -->
-<div class="form-overlay" id="form-pago">
-  <div class="form-contenido">
-    <div class="form-titulo">💰 Nuevo pago</div>
-    <div class="campo"><label>Servicio</label>
-      <select id="pago-tipo">
-        <option>Celular</option><option>Luz</option><option>Agua</option>
-        <option>Gas</option><option>Internet</option><option>Impuesto</option><option>Otro</option>
-      </select>
-    </div>
-    <div class="campo"><label>Monto</label><input id="pago-monto" placeholder="Ej: $8.500" type="text"/></div>
-    <div class="campo"><label>Fecha de vencimiento</label><input id="pago-fecha" type="date"/></div>
-    <div class="form-btns">
-      <button class="btn-cancelar" onclick="cerrarForm('pago')">Cancelar</button>
-      <button class="btn-guardar" onclick="guardarPago()">Guardar 💾</button>
-    </div>
-  </div>
-</div>
+<!-- ====== SCREEN 4: COUNTDOWN ====== -->
+<section class="screen" id="countdown">
+  <div class="cd-num" id="cd-num">3</div>
+  <div class="cd-lbl" id="cd-lbl">Prepárate…</div>
+</section>
 
-<!-- FORM CUMPLEAÑOS -->
-<div class="form-overlay" id="form-cumple">
-  <div class="form-contenido">
-    <div class="form-titulo">🎂 Nuevo cumpleaños</div>
-    <div class="campo"><label>Nombre</label><input id="cumple-nombre" placeholder="Ej: Ana"/></div>
-    <div class="campo"><label>Relación</label><input id="cumple-relacion" placeholder="Ej: Hija, amiga, vecina…"/></div>
-    <div class="campo"><label>Fecha de nacimiento</label><input id="cumple-fecha" type="date"/></div>
-    <div class="form-btns">
-      <button class="btn-cancelar" onclick="cerrarForm('cumple')">Cancelar</button>
-      <button class="btn-guardar" onclick="guardarCumple()">Guardar 💾</button>
+<!-- ====== SCREEN 5: QUESTION ====== -->
+<section class="screen" id="question-screen">
+  <div class="q-header">
+    <div class="q-meta">
+      <span class="q-num" id="q-num">Pregunta 1/30</span>
+      <span class="domain-badge" id="domain-badge">Secuencias</span>
+      <div class="diff-dots" id="diff-dots"></div>
+    </div>
+    <div class="timer-wrap">
+      <div class="tbar-outer"><div class="tbar-inner" id="timer-bar"></div></div>
+      <span class="tcount" id="timer-count">30</span>
     </div>
   </div>
-</div>
 
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
+  <div class="progress-outer"><div class="progress-inner" id="progress-inner" style="width:0%"></div></div>
 
-<!-- SERVICE WORKER para PWA -->
-<script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(()=>{});
-}
-</script>
+  <div class="q-card">
+    <p class="q-text" id="q-text"></p>
+    <div class="visual-wrap" id="visual-wrap" style="display:none;">
+      <canvas id="visual-canvas" width="360" height="240"></canvas>
+    </div>
+    <div class="options-grid" id="options-grid"></div>
+  </div>
+</section>
+
+<!-- ====== SCREEN 6: DOMAIN BREAK ====== -->
+<section class="screen" id="domain-break">
+  <div style="max-width:480px;margin:0 auto;text-align:center;">
+    <div style="font-size:3rem;margin-bottom:16px;" id="break-ico">🧠</div>
+    <h2 class="break-title" id="break-title">¡Buen trabajo!</h2>
+    <p class="break-desc" id="break-desc">Tómate un momento. El siguiente dominio comienza cuando estés listo.</p>
+    <div style="margin:28px 0;">
+      <canvas id="break-canvas" width="180" height="180"></canvas>
+    </div>
+    <p id="break-stats" style="color:var(--muted);font-size:.9rem;margin-bottom:24px;"></p>
+    <button class="btn btn-primary btn-lg" id="break-continue-btn">Continuar →</button>
+  </div>
+</section>
+
+<!-- ====== SCREEN 7: RESULTS ====== -->
+<section class="screen" id="results">
+  <div style="max-width:720px;margin:0 auto;width:100%;">
+    <div class="results-hero">
+      <div class="iq-ring-wrap">
+        <canvas id="iq-ring-canvas" width="200" height="200"></canvas>
+        <div class="iq-num" id="iq-num">—</div>
+      </div>
+      <div class="iq-lbl">IQ Estimado</div>
+      <div class="iq-class" id="iq-class"></div>
+      <div class="iq-pct" id="iq-pct"></div>
+      <div class="rel-badge" id="rel-badge"></div>
+    </div>
+
+    <!-- Stats summary -->
+    <div class="res-card">
+      <h3>Resumen del test</h3>
+      <div class="stats-grid" id="stats-grid"></div>
+    </div>
+
+    <!-- Domain scores -->
+    <div class="res-card">
+      <h3>Puntuación por dominio</h3>
+      <div id="domain-rows"></div>
+    </div>
+
+    <!-- Radar chart -->
+    <div class="res-card">
+      <h3>Perfil cognitivo</h3>
+      <div class="radar-wrap"><canvas id="radar-canvas" width="320" height="320"></canvas></div>
+    </div>
+
+    <!-- Strengths/weaknesses -->
+    <div class="res-card">
+      <h3>💪 Fortalezas cognitivas</h3>
+      <ul class="rpt-list" id="strengths-list"></ul>
+    </div>
+
+    <div class="res-card">
+      <h3>📈 Áreas de mejora</h3>
+      <ul class="rpt-list" id="weaknesses-list"></ul>
+    </div>
+
+    <div class="res-card">
+      <h3>💡 Recomendaciones personalizadas</h3>
+      <ul class="rpt-list" id="recs-list"></ul>
+    </div>
+
+    <div class="btn-row no-print" style="justify-content:center;margin-bottom:40px;">
+      <button class="btn btn-primary btn-lg" onclick="window.print()">🖨️ Imprimir informe</button>
+      <button class="btn btn-outline btn-lg" onclick="resetApp()">🔄 Repetir test</button>
+    </div>
+  </div>
+</section>
 
 <script>
-// ══════════════════════════════════════════════════════════
-//  HOLA ESTER — Lógica completa
-//  Datos persistidos en localStorage (funciona offline + online)
-// ══════════════════════════════════════════════════════════
+'use strict';
 
-// ── ESTADO GLOBAL ─────────────────────────────────────────
-const DATOS_DEFECTO = {
-  perfil: {
-    nombre: 'Ester González',
-    nacimiento: '15/03/1952',
-    dni: '12.345.678',
-    celular: '+54 9 11 1234-5678'
-  },
-  medicacion: [
-    { id:1, nombre:'Losartán', dosis:'50mg', hora1:'08:00', hora2:'20:00', indicaciones:'Tomar con agua' }
-  ],
-  turnos: [],
-  pagos: [
-    { id:1, tipo:'Luz', monto:'$8.500', fecha:'2025-06-10', pagado:false },
-    { id:2, tipo:'Gas', monto:'$5.200', fecha:'2025-06-15', pagado:false }
-  ],
-  cumples: [
-    { id:1, nombre:'Ana', relacion:'Hija', fecha:'1985-03-15' }
-  ],
-  emergencia: [
-    { nombre:'Hijo/a - Emergencias', tel:'1234567890', icono:'👨‍👩‍👧' },
-    { nombre:'SAME', tel:'107', icono:'🚑' },
-    { nombre:'Policía', tel:'911', icono:'👮' },
-    { nombre:'Bomberos', tel:'100', icono:'🚒' }
-  ],
-  historialMed: [],
-  datosMedicos: {
-    sangre: 'A+',
-    alergias: 'Ninguna conocida',
-    medico: 'Dr. García — 011 4444-5555'
-  }
+/* ============================================================
+   CONFIGURATION
+   ============================================================ */
+const DOMAIN_INFO = {
+  sp: { name:'Secuencias y Patrones', short:'Secuencias', color:'var(--d1)', hex:'#7c3aed' },
+  la: { name:'Lógica Abstracta',      short:'Lógica',     color:'var(--d2)', hex:'#dc2626' },
+  vc: { name:'Comprensión Verbal',    short:'Verbal',     color:'var(--d3)', hex:'#2563eb' },
+  nr: { name:'Razonamiento Numérico', short:'Numérico',   color:'var(--d4)', hex:'#059669' },
+  si: { name:'Inteligencia Espacial', short:'Espacial',   color:'var(--d5)', hex:'#d97706' },
 };
 
-function cargarDatos() {
-  try {
-    const guardado = localStorage.getItem('holaEsterDatos');
-    return guardado ? JSON.parse(guardado) : JSON.parse(JSON.stringify(DATOS_DEFECTO));
-  } catch(e) {
-    return JSON.parse(JSON.stringify(DATOS_DEFECTO));
+const TIMER_SECS = { 1:30, 2:25, 3:20, 4:15, 5:10 };
+const DOMAINS_ORDER = ['sp','la','vc','nr','si'];
+const Q_PER_DOMAIN = 6;
+const TOTAL_Q = 30;
+
+/* ============================================================
+   QUESTION BANK  (10 per domain, 2 per difficulty)
+   correctIndex: index of correct answer in options array
+   ============================================================ */
+const QUESTION_BANK = {
+
+  /* ---- SEQUENCES & PATTERNS ---- */
+  sp: [
+    // diff 1
+    { id:'sp_1a', diff:1, q:'¿Cuál es el siguiente número en la secuencia?\n2, 4, 6, 8, ___',
+      opts:['10','9','12','11'], ci:0 },
+    { id:'sp_1b', diff:1, q:'¿Cuál es el siguiente número en la secuencia?\n5, 10, 15, 20, ___',
+      opts:['25','22','30','28'], ci:0 },
+    // diff 2
+    { id:'sp_2a', diff:2, q:'¿Cuál es el siguiente número en la secuencia?\n3, 6, 12, 24, ___',
+      opts:['36','48','42','30'], ci:1 },
+    { id:'sp_2b', diff:2, q:'¿Cuál es el siguiente número en la secuencia?\n100, 50, 25, ___',
+      opts:['10','12.5','20','15'], ci:1 },
+    // diff 3
+    { id:'sp_3a', diff:3, q:'¿Cuál es el siguiente número en la secuencia de Fibonacci?\n1, 1, 2, 3, 5, 8, ___',
+      opts:['11','12','13','14'], ci:2 },
+    { id:'sp_3b', diff:3, q:'¿Cuál es el siguiente número en la secuencia de cuadrados perfectos?\n1, 4, 9, 16, ___',
+      opts:['20','25','30','36'], ci:1 },
+    // diff 4
+    { id:'sp_4a', diff:4, q:'¿Cuál es el siguiente número? (Cada término = anterior × 2 − 1)\n2, 3, 5, 9, 17, ___',
+      opts:['25','33','29','31'], ci:1 },
+    { id:'sp_4b', diff:4, q:'¿Cuál es el siguiente número en la secuencia factorial?\n1, 2, 6, 24, 120, ___',
+      opts:['240','600','720','480'], ci:2 },
+    // diff 5
+    { id:'sp_5a', diff:5, q:'Las diferencias entre términos forman una progresión aritmética (4, 6, 8, 10, 12, 14…)\n3, 7, 13, 21, 31, 43, ___',
+      opts:['57','55','53','59'], ci:0 },
+    { id:'sp_5b', diff:5, q:'Patrón: término n = n² × (n+1) con n = 1, 2, 3…\n2, 12, 36, 80, 150, ___',
+      opts:['252','216','248','260'], ci:0 },
+  ],
+
+  /* ---- LOGICAL ABSTRACT ---- */
+  la: [
+    { id:'la_1a', diff:1, q:'¿Cuál de las siguientes palabras NO pertenece al grupo?',
+      opts:['Perro','Gato','Silla','Pez'], ci:2 },
+    { id:'la_1b', diff:1, q:'Todos los pájaros tienen alas. El águila es un pájaro. Por lo tanto, ¿el águila tiene alas?',
+      opts:['Sí, necesariamente','No','Depende de la especie','No se puede saber'], ci:0 },
+    { id:'la_2a', diff:2, q:'CALIENTE es a FRÍO como DÍA es a ___',
+      opts:['Tarde','Noche','Oscuridad','Amanecer'], ci:1 },
+    { id:'la_2b', diff:2, q:'¿Cuál de estos números NO es primo?\n2,  3,  5,  8,  11,  13',
+      opts:['2','5','8','11'], ci:2 },
+    { id:'la_3a', diff:3, q:'Si A > B y B > C, ¿cuál de las siguientes afirmaciones es necesariamente verdadera?',
+      opts:['A > C','C > A','A = C','No se puede determinar'], ci:0 },
+    { id:'la_3b', diff:3, q:'Todos los médicos son universitarios. Algunos universitarios son artistas. ¿Podemos concluir que todos los médicos son artistas?',
+      opts:['Sí, siempre','No necesariamente','Solo los especialistas','No se puede saber'], ci:3 },
+    { id:'la_4a', diff:4, q:'Ana, Bea, Carlos, Dora y Eva hacen una cola. Ana está delante de Bea. Carlos está detrás de Dora. Bea está delante de Carlos. Dora está detrás de Ana. ¿Quién ocupa la última posición?',
+      opts:['Bea','Dora','Carlos','Eva'], ci:2 },
+    { id:'la_4b', diff:4, q:'Si algunos A son B, y todos los B son C, ¿cuál es la conclusión correcta?',
+      opts:['Todos los A son C','Algunos A son C','Ningún A es C','Los A y C no tienen relación'], ci:1 },
+    { id:'la_5a', diff:5, q:'En una carrera: Ana llegó antes que Bea. Carlos llegó después que Diana. Bea llegó antes que Carlos. Diana llegó después que Ana. ¿En qué posición llegó Bea?',
+      opts:['1ª posición','4ª posición','2ª o 3ª posición','No se puede determinar'], ci:2 },
+    { id:'la_5b', diff:5, q:'¿Cuántos cuadrados (de todos los tamaños) hay en total en una cuadrícula de 3 × 3?',
+      opts:['9','12','14','16'], ci:2 },
+  ],
+
+  /* ---- VERBAL COMPREHENSION ---- */
+  vc: [
+    { id:'vc_1a', diff:1, q:'¿Qué palabra significa lo mismo que FELIZ?',
+      opts:['Triste','Contento','Enojado','Cansado'], ci:1 },
+    { id:'vc_1b', diff:1, q:'¿Cuál es el antónimo (palabra opuesta) de RÁPIDO?',
+      opts:['Veloz','Ágil','Lento','Fuerte'], ci:2 },
+    { id:'vc_2a', diff:2, q:'LIBRO es a LEER como CUCHILLO es a ___',
+      opts:['Afilar','Cortar','Cocina','Metal'], ci:1 },
+    { id:'vc_2b', diff:2, q:'¿Qué significa la palabra AUDAZ?',
+      opts:['Miedoso','Cansado','Atrevido','Tranquilo'], ci:2 },
+    { id:'vc_3a', diff:3, q:'DOCTOR es a HOSPITAL como MAESTRO es a ___',
+      opts:['Educación','Escuela','Libro','Alumno'], ci:1 },
+    { id:'vc_3b', diff:3, q:'¿Qué tienen en común: ROSA, TULIPÁN, MARGARITA?',
+      opts:['Son árboles','Son flores','Son frutas','Son plantas medicinales'], ci:1 },
+    { id:'vc_4a', diff:4, q:'MÉDICO es a ENFERMEDAD como BOMBERO es a ___',
+      opts:['Agua','Incendio','Rescate','Uniforme'], ci:1 },
+    { id:'vc_4b', diff:4, q:'¿Cuál de estas palabras es el término más general o inclusivo?\nClavel — Flor — Rosa — Tulipán',
+      opts:['Clavel','Flor','Rosa','Tulipán'], ci:1 },
+    { id:'vc_5a', diff:5, q:'"El avaro siempre quiere tener sin haber dado, quiere recibir sin haber aportado." ¿Cuál es la idea central?',
+      opts:['El avaro es generoso','El avaro actúa de forma contradictoria','El avaro no trabaja','El avaro busca ayuda'], ci:1 },
+    { id:'vc_5b', diff:5, q:'EFÍMERO es a PERMANENTE como VELOZ es a ___\n(Hint: la relación es de antónimos)',
+      opts:['Rápido','Lento','Temporal','Constante'], ci:1 },
+  ],
+
+  /* ---- NUMERICAL REASONING ---- */
+  nr: [
+    { id:'nr_1a', diff:1, q:'¿Cuánto es  25 + 38?',
+      opts:['61','63','57','65'], ci:1 },
+    { id:'nr_1b', diff:1, q:'¿Cuánto es  7 × 8?',
+      opts:['54','56','58','62'], ci:1 },
+    { id:'nr_2a', diff:2, q:'¿Cuánto es el 25 % de 200?',
+      opts:['40','50','60','25'], ci:1 },
+    { id:'nr_2b', diff:2, q:'Un artículo cuesta 80 € y tiene un descuento del 15 %. ¿Cuánto se paga finalmente?',
+      opts:['64 €','68 €','72 €','65 €'], ci:1 },
+    { id:'nr_3a', diff:3, q:'Si 4 obreros tardan 6 días en hacer un trabajo, ¿cuántos días tardarían 8 obreros en hacer el mismo trabajo?',
+      opts:['4 días','3 días','12 días','2 días'], ci:1 },
+    { id:'nr_3b', diff:3, q:'Un tren viaja a 120 km/h. ¿Cuánto tiempo tarda en recorrer 300 km?',
+      opts:['2 h','2 h 30 min','3 h','4 h'], ci:1 },
+    { id:'nr_4a', diff:4, q:'Ana tiene el doble de dinero que Bea. Si Ana gasta 30 € y Bea gana 20 €, tienen la misma cantidad. ¿Cuánto tenía Ana al principio?',
+      opts:['80 €','100 €','120 €','60 €'], ci:1 },
+    { id:'nr_4b', diff:4, q:'En una clase, 2/5 son chicos. Si hay 18 chicas, ¿cuántos alumnos hay en total?',
+      opts:['25','30','40','45'], ci:1 },
+    { id:'nr_5a', diff:5, q:'Una cisterna se llena en 4 horas con la llave A y en 6 horas con la llave B. Si ambas llaves están abiertas, ¿en cuánto tiempo se llena?',
+      opts:['2 h 24 min','2 h','3 h','2 h 30 min'], ci:0 },
+    { id:'nr_5b', diff:5, q:'Un capital de 5 000 € genera 375 € de interés simple en 18 meses. ¿Cuál es el tipo de interés anual?',
+      opts:['4 %','5 %','6 %','7,5 %'], ci:1 },
+  ],
+
+  /* ---- SPATIAL INTELLIGENCE ---- */
+  si: [
+    { id:'si_1a', diff:1, q:'¿Cuántos triángulos hay en la figura?',
+      opts:['2','3','4','5'], ci:1,
+      visual:{ type:'count_shapes', shapes:[{t:'tri',x:.22,y:.45,s:.14},{t:'tri',x:.5,y:.28,s:.16},{t:'tri',x:.76,y:.5,s:.13}] } },
+    { id:'si_1b', diff:1, q:'¿Cuál figura es diferente a las demás?',
+      opts:['A','B','C','D'], ci:2,
+      visual:{ type:'odd_one_out', items:[
+        {t:'circle'},{t:'circle'},{t:'square'},{t:'circle'}
+      ]} },
+    { id:'si_2a', diff:2, q:'¿Qué figura completa la matriz 2×2?\n○ □\n○ ?',
+      opts:['A','B','C','D'], ci:1,
+      visual:{ type:'matrix_2x2', cells:[['circle','square'],['circle',null]] },
+      optV:[{t:'circle'},{t:'square'},{t:'triangle'},{t:'diamond'}] },
+    { id:'si_2b', diff:2, q:'¿Cuál de las opciones es el reflejo horizontal de la figura?',
+      opts:['A','B','C','D'], ci:0,
+      visual:{ type:'l_shape', rotation:0 },
+      optV:[{type:'l_shape',rotation:'mirror_h'},{type:'l_shape',rotation:90},{type:'l_shape',rotation:180},{type:'l_shape',rotation:270}] },
+    { id:'si_3a', diff:3, q:'¿Qué figura completa la matriz?\n(Patrón: vacío → rayado → relleno; círculo → cuadrado → triángulo)',
+      opts:['A','B','C','D'], ci:0,
+      visual:{ type:'matrix_3x3', cells:[
+        [{s:'circle',f:0},{s:'circle',f:1},{s:'circle',f:2}],
+        [{s:'square',f:0},{s:'square',f:1},{s:'square',f:2}],
+        [{s:'triangle',f:0},{s:'triangle',f:1},null],
+      ]},
+      optV:[{s:'triangle',f:2},{s:'triangle',f:0},{s:'circle',f:2},{s:'square',f:2}] },
+    { id:'si_3b', diff:3, q:'¿Cuál es la figura girada 90° en sentido horario?',
+      opts:['A','B','C','D'], ci:2,
+      visual:{ type:'arrow', dir:0 },
+      optV:[{type:'arrow',dir:270},{type:'arrow',dir:180},{type:'arrow',dir:90},{type:'arrow',dir:45}] },
+    { id:'si_4a', diff:4, q:'¿Qué figura completa la matriz?\n(El número de formas aumenta en cada columna; la figura cambia en cada fila)',
+      opts:['A','B','C','D'], ci:3,
+      visual:{ type:'matrix_3x3', cells:[
+        [{s:'circle',f:2,n:1},{s:'circle',f:2,n:2},{s:'circle',f:2,n:3}],
+        [{s:'square',f:2,n:1},{s:'square',f:2,n:2},{s:'square',f:2,n:3}],
+        [{s:'triangle',f:2,n:1},{s:'triangle',f:2,n:2},null],
+      ]},
+      optV:[{s:'circle',f:2,n:3},{s:'square',f:2,n:2},{s:'triangle',f:2,n:1},{s:'triangle',f:2,n:3}] },
+    { id:'si_4b', diff:4, q:'¿Qué figura completa la matriz?\n(El relleno y el tamaño cambian juntos según el patrón)',
+      opts:['A','B','C','D'], ci:1,
+      visual:{ type:'matrix_3x3', cells:[
+        [{s:'circle',f:0,sz:'sm'},{s:'square',f:0,sz:'md'},{s:'triangle',f:0,sz:'lg'}],
+        [{s:'circle',f:2,sz:'sm'},{s:'square',f:2,sz:'md'},{s:'triangle',f:2,sz:'lg'}],
+        [{s:'circle',f:1,sz:'sm'},{s:'square',f:1,sz:'md'},null],
+      ]},
+      optV:[{s:'triangle',f:0,sz:'lg'},{s:'triangle',f:1,sz:'lg'},{s:'triangle',f:2,sz:'lg'},{s:'square',f:1,sz:'lg'}] },
+    { id:'si_5a', diff:5, q:'¿Qué figura completa la matriz?\n(Cada fila: rotación +45°; cada columna: el relleno avanza)',
+      opts:['A','B','C','D'], ci:2,
+      visual:{ type:'matrix_3x3', cells:[
+        [{s:'arrow',f:0,r:0},{s:'arrow',f:1,r:0},{s:'arrow',f:2,r:0}],
+        [{s:'arrow',f:0,r:45},{s:'arrow',f:1,r:45},{s:'arrow',f:2,r:45}],
+        [{s:'arrow',f:0,r:90},{s:'arrow',f:1,r:90},null],
+      ]},
+      optV:[{s:'arrow',f:0,r:135},{s:'arrow',f:1,r:135},{s:'arrow',f:2,r:90},{s:'arrow',f:2,r:45}] },
+    { id:'si_5b', diff:5, q:'¿Cuál es el siguiente elemento de la secuencia visual?',
+      opts:['A','B','C','D'], ci:3,
+      visual:{ type:'shape_seq', items:[
+        {s:'square',f:2,n:1},{s:'square',f:2,n:2},{s:'square',f:2,n:3},{s:'square',f:2,n:4}
+      ]},
+      optV:[{s:'square',f:2,n:3},{s:'square',f:2,n:6},{s:'square',f:2,n:4},{s:'square',f:2,n:5}] },
+  ],
+};
+
+/* ============================================================
+   APP STATE
+   ============================================================ */
+let state = {
+  domainIdx: 0,            // current domain index
+  questionIdx: 0,          // question within current domain (0-5)
+  currentDiff: 2,          // current difficulty
+  consecutiveCorrect: 0,
+  consecutiveWrong: 0,
+  history: [],             // { id, domain, diff, correct, time, timedOut }
+  domainScores: { sp:null, la:null, vc:null, nr:null, si:null },
+  usedIds: new Set(),
+  timerInterval: null,
+  timerLeft: 0,
+  timerMax: 0,
+  answering: false,        // lockout during feedback
+  startTime: 0,
+  totalStartTime: 0,
+  antiCheat: { fastAnswers:0, sameAnswer:0, lastAnswer:null, sameCount:0, abandonCount:0 },
+};
+
+/* ============================================================
+   ADAPTIVE ENGINE
+   ============================================================ */
+function pickQuestion(domain, diff) {
+  const pool = QUESTION_BANK[domain].filter(q =>
+    q.diff === diff && !state.usedIds.has(q.id)
+  );
+  if (pool.length === 0) {
+    // Fallback: allow any difficulty ±1
+    const wider = QUESTION_BANK[domain].filter(q =>
+      Math.abs(q.diff - diff) <= 1 && !state.usedIds.has(q.id)
+    );
+    if (wider.length === 0) return QUESTION_BANK[domain].find(q => !state.usedIds.has(q.id)) || QUESTION_BANK[domain][0];
+    return wider[Math.floor(Math.random() * wider.length)];
+  }
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function adjustDifficulty(correct) {
+  if (correct) {
+    state.consecutiveCorrect++;
+    state.consecutiveWrong = 0;
+    if (state.consecutiveCorrect >= 3) {
+      state.currentDiff = Math.min(5, state.currentDiff + 1);
+      state.consecutiveCorrect = 0;
+    }
+  } else {
+    state.consecutiveWrong++;
+    state.consecutiveCorrect = 0;
+    if (state.consecutiveWrong >= 2) {
+      state.currentDiff = Math.max(1, state.currentDiff - 1);
+      state.consecutiveWrong = 0;
+    }
   }
 }
 
-function guardarDatos() {
-  localStorage.setItem('holaEsterDatos', JSON.stringify(estado));
+/* ============================================================
+   VISUAL RENDERER (Canvas-based)
+   ============================================================ */
+function isDark() { return document.documentElement.dataset.theme === 'dark'; }
+
+function getColors() {
+  return isDark()
+    ? { bg:'#1e293b', cell:'#263448', stroke:'#94a3b8', fill:'#818cf8', stripe:'#4f46e5', text:'#f1f5f9' }
+    : { bg:'#f5f7ff', cell:'#ffffff', stroke:'#6b7280', fill:'#4f46e5', stripe:'#a5b4fc', text:'#111827' };
 }
 
-let estado = cargarDatos();
+function drawBaseShape(ctx, cx, cy, size, shape, fill, rotation = 0) {
+  const c = getColors();
+  ctx.save();
+  ctx.translate(cx, cy);
+  if (rotation) ctx.rotate(rotation * Math.PI / 180);
 
-// ── NAVEGACIÓN ────────────────────────────────────────────
-let pantallaActual = 'p-inicio';
+  ctx.lineWidth = 2;
+  ctx.strokeStyle = c.stroke;
 
-function ir(id) {
-  document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
-  document.getElementById(id).classList.add('activa');
-  pantallaActual = id;
-  // scroll top
-  document.getElementById(id).scrollTop = 0;
-  window.scrollTo(0,0);
-  // nav activo
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('activo'));
-  const mapNav = {
-    'p-inicio':'nav-inicio','p-medicacion':'nav-medicacion',
-    'p-calendario':'nav-calendario','p-emergencia':'nav-emergencia'
-  };
-  if(mapNav[id]) document.getElementById(mapNav[id]).classList.add('activo');
-  // renderizar
-  if(id==='p-medicacion') renderMedicacion();
-  if(id==='p-turnos') renderTurnos();
-  if(id==='p-pagos') renderPagos();
-  if(id==='p-cumples') renderCumples();
-  if(id==='p-emergencia') renderEmergencia();
-  if(id==='p-calendario') renderCalendario();
-}
+  ctx.beginPath();
+  switch (shape) {
+    case 'circle':
+      ctx.arc(0, 0, size, 0, Math.PI * 2);
+      break;
+    case 'square':
+      ctx.rect(-size, -size, size * 2, size * 2);
+      break;
+    case 'triangle':
+      ctx.moveTo(0, -size);
+      ctx.lineTo(size * 0.87, size * 0.5);
+      ctx.lineTo(-size * 0.87, size * 0.5);
+      ctx.closePath();
+      break;
+    case 'diamond':
+      ctx.moveTo(0, -size); ctx.lineTo(size, 0);
+      ctx.lineTo(0, size); ctx.lineTo(-size, 0);
+      ctx.closePath();
+      break;
+    case 'star': {
+      for (let i = 0; i < 10; i++) {
+        const a = (i * 36 - 90) * Math.PI / 180;
+        const r = i % 2 === 0 ? size : size * 0.42;
+        i === 0 ? ctx.moveTo(Math.cos(a)*r, Math.sin(a)*r) : ctx.lineTo(Math.cos(a)*r, Math.sin(a)*r);
+      }
+      ctx.closePath(); break;
+    }
+    case 'arrow': {
+      const hw = size * 0.55, hh = size * 0.4, bw = size * 0.28, bh = size * 0.6;
+      ctx.moveTo(0, -size);
+      ctx.lineTo(hw, -size + hh);
+      ctx.lineTo(bw, -size + hh);
+      ctx.lineTo(bw, size * 0.5);
+      ctx.lineTo(-bw, size * 0.5);
+      ctx.lineTo(-bw, -size + hh);
+      ctx.lineTo(-hw, -size + hh);
+      ctx.closePath(); break;
+    }
+  }
 
-// ── SALUDO DE VOZ ─────────────────────────────────────────
-function cerrarSaludo() {
-  document.getElementById('saludoOverlay').classList.remove('activo');
-  hablar('Hola Ester, espero que tengas un hermoso día. Estoy acá para acompañarte.');
-  renderPerfil();
-  actualizarBadges();
-  verificarCumples();
-}
-
-function hablar(texto) {
-  if (!('speechSynthesis' in window)) return;
-  const u = new SpeechSynthesisUtterance(texto);
-  u.lang = 'es-AR';
-  u.rate = 0.88;
-  u.pitch = 1.1;
-  u.volume = 1;
-  // Elegir voz en español si disponible
-  const voces = speechSynthesis.getVoices();
-  const voz = voces.find(v => v.lang.startsWith('es')) || voces[0];
-  if (voz) u.voice = voz;
-  speechSynthesis.cancel();
-  speechSynthesis.speak(u);
-}
-
-// ── PERFIL ────────────────────────────────────────────────
-function renderPerfil() {
-  const p = estado.perfil;
-  document.getElementById('tp-nombre').textContent = p.nombre;
-  document.getElementById('tp-nacimiento').textContent = p.nacimiento;
-  document.getElementById('tp-dni').textContent = p.dni;
-  document.getElementById('tp-cel').textContent = p.celular;
-  document.getElementById('em-sangre').textContent = estado.datosMedicos.sangre;
-  document.getElementById('em-alergias').textContent = estado.datosMedicos.alergias;
-  document.getElementById('em-medico').textContent = estado.datosMedicos.medico;
-}
-
-// ── BADGES ────────────────────────────────────────────────
-function actualizarBadges() {
-  // Medicación de hoy pendiente
-  const hoy = new Date();
-  const horaActual = hoy.getHours() * 60 + hoy.getMinutes();
-  let pendMed = 0;
-  estado.medicacion.forEach(m => {
-    const tom = estado.historialMed.filter(h => h.medId===m.id && h.fecha===fechaHoy());
-    const tomas = m.hora2 ? 2 : 1;
-    pendMed += tomas - tom.length;
-  });
-  const bm = document.getElementById('badge-med');
-  if(pendMed > 0) { bm.style.display='flex'; bm.textContent=pendMed; }
-  else bm.style.display='none';
-
-  // Pagos pendientes
-  const pendPag = estado.pagos.filter(p=>!p.pagado).length;
-  const bp = document.getElementById('badge-pagos');
-  if(pendPag > 0) { bp.style.display='flex'; bp.textContent=pendPag; }
-  else bp.style.display='none';
-}
-
-function fechaHoy() {
-  const d = new Date();
-  return d.toISOString().split('T')[0];
-}
-
-// ── MEDICACIÓN ────────────────────────────────────────────
-function renderMedicacion() {
-  const lista = document.getElementById('lista-medicacion');
-  const hist = document.getElementById('historial-med');
-  if(!estado.medicacion.length) {
-    lista.innerHTML = '<div style="text-align:center;color:#aaa;padding:30px;font-size:1.1rem">No hay medicamentos cargados todavía</div>';
+  // Apply fill style
+  if (fill === 2 || fill === 'filled') {
+    ctx.fillStyle = c.fill;
+    ctx.fill();
+  } else if (fill === 1 || fill === 'striped') {
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = c.bg;
+    ctx.fillRect(-size * 1.2, -size * 1.2, size * 2.4, size * 2.4);
+    ctx.strokeStyle = c.stripe;
+    ctx.lineWidth = 2.5;
+    for (let i = -size * 2; i < size * 2; i += 6) {
+      ctx.beginPath(); ctx.moveTo(i, -size * 2); ctx.lineTo(i + size * 2, size * 2); ctx.stroke();
+    }
+    ctx.restore();
   } else {
-    lista.innerHTML = estado.medicacion.map(m => {
-      const tomadas = estado.historialMed.filter(h=>h.medId===m.id && h.fecha===fechaHoy());
-      const total = m.hora2 ? 2 : 1;
-      const ok = tomadas.length >= total;
-      return `<div class="item-card" style="border-color:${ok?'var(--verde)':'var(--naranja)'}">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start">
-          <div>
-            <div class="item-titulo">💊 ${m.nombre}</div>
-            <div class="item-detalle">${m.dosis}</div>
-            <div class="item-hora">${m.hora1}${m.hora2?' — '+m.hora2:''}</div>
-            ${m.indicaciones?`<div class="item-detalle" style="margin-top:4px">📌 ${m.indicaciones}</div>`:''}
-          </div>
-          <div style="display:flex;flex-direction:column;gap:8px">
-            <button onclick="registrarToma(${m.id},'${m.hora1}')" style="background:${ok?'var(--verde)':'var(--naranja)'};color:white;border:none;border-radius:12px;padding:10px 14px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;">
-              ${ok?'✅ Tomado':'Marcar tomado'}
-            </button>
-            <button onclick="eliminarMed(${m.id})" style="background:#fee2e2;color:#dc2626;border:none;border-radius:12px;padding:8px 12px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;">🗑️ Borrar</button>
-          </div>
-        </div>
+    ctx.fillStyle = c.bg;
+    ctx.fill();
+  }
+  ctx.stroke();
+  ctx.restore();
+}
+
+function renderVisual(canvas, visual, isOption = false) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const c = getColors();
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = c.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  if (!visual) return;
+
+  switch (visual.type) {
+
+    case 'count_shapes': {
+      visual.shapes.forEach(sh => {
+        drawBaseShape(ctx, sh.x * W, sh.y * H, sh.s * Math.min(W, H), 'triangle', 2);
+      });
+      break;
+    }
+
+    case 'odd_one_out': {
+      const n = visual.items.length;
+      const cols = 4, cellW = W / cols;
+      visual.items.forEach((item, i) => {
+        const cx = (i + 0.5) * cellW;
+        drawBaseShape(ctx, cx, H * 0.5, Math.min(W, H) * 0.18, item.t, 2);
+        ctx.fillStyle = c.stroke;
+        ctx.font = `bold ${12}px sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.fillText(['A','B','C','D'][i], cx, H * 0.88);
+      });
+      break;
+    }
+
+    case 'l_shape': {
+      ctx.save();
+      ctx.translate(W/2, H/2);
+      const rot = visual.rotation === 'mirror_h' ? 0 : (visual.rotation || 0);
+      if (visual.rotation === 'mirror_h') ctx.scale(-1, 1);
+      ctx.rotate(rot * Math.PI / 180);
+      const s = Math.min(W, H) * 0.28;
+      ctx.fillStyle = c.fill;
+      ctx.strokeStyle = c.stroke;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.rect(-s, -s, s * 0.5, s * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.rect(-s, s * 0.5, s * 1.5, s * 0.5);
+      ctx.fill(); ctx.stroke();
+      ctx.restore();
+      break;
+    }
+
+    case 'arrow': {
+      const dir = visual.dir || 0;
+      drawBaseShape(ctx, W/2, H/2, Math.min(W,H)*0.3, 'arrow', 2, dir);
+      break;
+    }
+
+    case 'matrix_2x2': {
+      const cell = Math.min(W, H) / 2.8;
+      const gx = (W - 2*cell - 4) / 2, gy = (H - 2*cell - 4) / 2;
+      for (let r = 0; r < 2; r++) {
+        for (let col = 0; col < 2; col++) {
+          const x = gx + col*(cell+4), y = gy + r*(cell+4);
+          ctx.fillStyle = c.cell;
+          ctx.strokeStyle = c.stroke;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(x, y, cell, cell, 4); ctx.fill(); ctx.stroke();
+          const shape = visual.cells[r][col];
+          if (shape === null) {
+            ctx.fillStyle = c.stroke; ctx.font = `bold ${cell*0.35}px sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('?', x + cell/2, y + cell/2);
+          } else {
+            drawBaseShape(ctx, x + cell/2, y + cell/2, cell*0.3, shape, 2);
+          }
+        }
+      }
+      break;
+    }
+
+    case 'matrix_3x3': {
+      const cell = Math.min(W, H) / 3.6;
+      const gap = 3;
+      const gx = (W - 3*cell - 2*gap) / 2, gy = (H - 3*cell - 2*gap) / 2;
+      for (let r = 0; r < 3; r++) {
+        for (let col = 0; col < 3; col++) {
+          const x = gx + col*(cell+gap), y = gy + r*(cell+gap);
+          ctx.fillStyle = c.cell;
+          ctx.strokeStyle = c.stroke;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(x, y, cell, cell, 3); ctx.fill(); ctx.stroke();
+          const cd = visual.cells[r][col];
+          if (cd === null) {
+            ctx.fillStyle = c.stroke; ctx.font = `bold ${cell*0.38}px sans-serif`;
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('?', x + cell/2, y + cell/2);
+          } else {
+            const shape = cd.s || cd.shape || 'circle';
+            const fill = cd.f !== undefined ? cd.f : (cd.fill !== undefined ? cd.fill : 2);
+            const rot = cd.r || cd.rotation || 0;
+            const szMult = cd.sz === 'sm' ? 0.22 : cd.sz === 'lg' ? 0.36 : 0.29;
+            const n = cd.n || 1;
+            if (n === 1) {
+              drawBaseShape(ctx, x + cell/2, y + cell/2, cell * szMult, shape, fill, rot);
+            } else {
+              // Draw multiple shapes in grid within cell
+              const spacing = cell * 0.28;
+              const positions = n === 2
+                ? [[-spacing*0.5, 0],[spacing*0.5, 0]]
+                : n === 3
+                  ? [[-spacing, 0],[0, 0],[spacing, 0]]
+                  : [[-spacing,-spacing*0.5],[spacing,-spacing*0.5],[-spacing,spacing*0.5],[spacing,spacing*0.5]];
+              positions.slice(0,n).forEach(([dx,dy]) => {
+                drawBaseShape(ctx, x + cell/2 + dx, y + cell/2 + dy, cell * 0.18, shape, fill, rot);
+              });
+            }
+          }
+        }
+      }
+      break;
+    }
+
+    case 'shape_seq': {
+      const n = visual.items.length;
+      const cellW = W / n;
+      visual.items.forEach((item, i) => {
+        const cx = (i + 0.5) * cellW;
+        const nn = item.n || 1;
+        if (nn === 1) {
+          drawBaseShape(ctx, cx, H/2, Math.min(cellW,H)*0.25, item.s, item.f);
+        } else {
+          const sp = Math.min(cellW,H) * 0.2;
+          for (let j = 0; j < nn; j++) {
+            const ox = (j - (nn-1)/2) * sp;
+            drawBaseShape(ctx, cx + ox, H/2, Math.min(cellW,H)*0.15, item.s, item.f);
+          }
+        }
+      });
+      break;
+    }
+
+    case 'single_shape':
+    default: {
+      const shape = visual.s || visual.shape || visual.t || 'circle';
+      const fill = visual.f !== undefined ? visual.f : 2;
+      const rot = visual.r || visual.rotation || 0;
+      const szMult = visual.sz === 'sm' ? 0.22 : visual.sz === 'lg' ? 0.36 : 0.3;
+      const sz = Math.min(W,H) * szMult;
+      const n = visual.n || 1;
+      if (n === 1) {
+        drawBaseShape(ctx, W/2, H/2, sz, shape, fill, rot);
+      } else {
+        const spacing = sz * 1.8;
+        const positions = n === 2
+          ? [[-spacing*0.5,0],[spacing*0.5,0]]
+          : n === 3
+            ? [[-spacing,0],[0,0],[spacing,0]]
+            : [[-spacing,-spacing*0.4],[spacing,-spacing*0.4],[-spacing,spacing*0.4],[spacing,spacing*0.4]];
+        positions.slice(0,n).forEach(([dx,dy]) => {
+          drawBaseShape(ctx, W/2+dx, H/2+dy, sz*0.8, shape, fill, rot);
+        });
+      }
+    }
+  }
+}
+
+/* ============================================================
+   ANTI-CHEAT
+   ============================================================ */
+function checkAntiCheat(answerTime, answerIdx, timedOut) {
+  const ac = state.antiCheat;
+
+  // Fast answer detection (< 1.5s on non-easy questions)
+  const q = currentQuestion();
+  if (!timedOut && answerTime < 1500 && q && q.diff >= 3) ac.fastAnswers++;
+
+  // Same answer repetition
+  if (answerIdx === ac.lastAnswer) {
+    ac.sameCount++;
+    if (ac.sameCount >= 4) ac.sameAnswer++;
+  } else {
+    ac.sameCount = 0;
+    ac.lastAnswer = answerIdx;
+  }
+}
+
+function getReliability() {
+  const ac = state.antiCheat;
+  if (ac.fastAnswers >= 5 || ac.sameAnswer >= 2) return 'low';
+  if (ac.fastAnswers >= 2) return 'medium';
+  return 'high';
+}
+
+/* ============================================================
+   SCORING & IQ CALCULATION
+   ============================================================ */
+function calcDomainScores() {
+  const scores = {};
+  DOMAINS_ORDER.forEach(d => {
+    const domainHistory = state.history.filter(h => h.domain === d);
+    if (domainHistory.length === 0) { scores[d] = 50; return; }
+
+    let weighted = 0, maxWeighted = 0;
+    domainHistory.forEach(h => {
+      const w = h.diff;
+      maxWeighted += w;
+      if (h.correct) {
+        const timeBonus = h.time < (TIMER_SECS[h.diff] * 500) ? 0.25 : 0;
+        weighted += w * (1 + timeBonus);
+      }
+    });
+    scores[d] = Math.round((weighted / maxWeighted) * 100);
+  });
+  return scores;
+}
+
+function calcIQ(domainScores) {
+  // Weighted average domain score
+  const avg = Object.values(domainScores).reduce((a,b) => a + b, 0) / 5;
+
+  // Average difficulty of correct answers
+  const correctHistory = state.history.filter(h => h.correct);
+  const avgDiff = correctHistory.length > 0
+    ? correctHistory.reduce((s, h) => s + h.diff, 0) / correctHistory.length
+    : 2.5;
+
+  // Speed factor
+  const avgTime = state.history.length > 0
+    ? state.history.reduce((s, h) => s + h.time, 0) / state.history.length
+    : 15000;
+  const speedFactor = Math.max(0, Math.min(1, 1 - (avgTime / 25000)));
+
+  // Composite score (0-100)
+  const composite = avg * 0.6 + (avgDiff / 5) * 30 + speedFactor * 10;
+
+  // Map to IQ (mean=100, SD=15)
+  // composite 50 → IQ 100, composite 100 → IQ ~140, composite 0 → IQ ~55
+  const z = (composite - 50) / 18;
+  const capped = Math.max(-3, Math.min(3, z));
+  return Math.round(100 + capped * 15);
+}
+
+function getIQClassification(iq) {
+  if (iq >= 145) return { label:'Genio excepcional',    pct:'Top 0.1%', color:'#7c3aed' };
+  if (iq >= 130) return { label:'Muy superior',         pct:'Top 2%',   color:'#4f46e5' };
+  if (iq >= 120) return { label:'Superior',             pct:'Top 9%',   color:'#2563eb' };
+  if (iq >= 110) return { label:'Por encima de la media', pct:'Top 25%', color:'#0891b2' };
+  if (iq >= 90)  return { label:'Inteligencia media',   pct:'50%',      color:'#059669' };
+  if (iq >= 80)  return { label:'Promedio bajo',        pct:'Percentil 25', color:'#d97706' };
+  if (iq >= 70)  return { label:'Límite',               pct:'Percentil 10', color:'#ef4444' };
+  return { label:'Por debajo del límite', pct:'Percentil <5', color:'#dc2626' };
+}
+
+/* ============================================================
+   TIMER
+   ============================================================ */
+function startTimer(seconds, onExpire) {
+  clearInterval(state.timerInterval);
+  state.timerLeft = seconds;
+  state.timerMax = seconds;
+  updateTimerUI();
+
+  state.timerInterval = setInterval(() => {
+    state.timerLeft--;
+    if (state.timerLeft <= 0) {
+      clearInterval(state.timerInterval);
+      onExpire();
+    } else {
+      updateTimerUI();
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(state.timerInterval);
+}
+
+function updateTimerUI() {
+  const bar = document.getElementById('timer-bar');
+  const count = document.getElementById('timer-count');
+  const pct = (state.timerLeft / state.timerMax) * 100;
+  bar.style.width = pct + '%';
+  count.textContent = state.timerLeft;
+
+  const isWarn = pct < 50;
+  const isDanger = pct < 25;
+  bar.className = 'tbar-inner' + (isDanger ? ' danger' : isWarn ? ' warn' : '');
+  count.className = 'tcount' + (isDanger ? ' danger' : isWarn ? ' warn' : '');
+}
+
+/* ============================================================
+   QUESTION FLOW
+   ============================================================ */
+function currentDomain() { return DOMAINS_ORDER[state.domainIdx]; }
+function currentQuestion() {
+  return state._currentQ || null;
+}
+
+function showNextQuestion() {
+  const domain = currentDomain();
+  const diff = state.currentDiff;
+  const q = pickQuestion(domain, diff);
+  state._currentQ = q;
+  state.usedIds.add(q.id);
+  state.answering = false;
+  state.startTime = Date.now();
+
+  renderQuestion(q);
+  startTimer(TIMER_SECS[diff], () => onAnswer(-1, true));
+}
+
+function renderQuestion(q) {
+  const globalIdx = state.history.length;
+  document.getElementById('q-num').textContent = `Pregunta ${globalIdx + 1}/${TOTAL_Q}`;
+
+  const di = DOMAIN_INFO[q.domain || currentDomain()];
+  const badge = document.getElementById('domain-badge');
+  badge.textContent = di.short;
+  badge.style.background = di.hex;
+
+  // Difficulty dots
+  const dots = document.getElementById('diff-dots');
+  dots.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const d = document.createElement('div');
+    d.className = 'dd' + (i <= q.diff ? ' on' : '');
+    dots.appendChild(d);
+  }
+
+  // Progress
+  document.getElementById('progress-inner').style.width = (globalIdx / TOTAL_Q * 100) + '%';
+
+  // Question text (support newlines)
+  document.getElementById('q-text').innerHTML = q.q.replace(/\n/g, '<br>');
+
+  // Visual
+  const vwrap = document.getElementById('visual-wrap');
+  const vc = document.getElementById('visual-canvas');
+  if (q.visual) {
+    vwrap.style.display = '';
+    vc.width = 360; vc.height = 240;
+    renderVisual(vc, q.visual);
+  } else {
+    vwrap.style.display = 'none';
+  }
+
+  // Shuffle options
+  const { opts, ci, optV } = shuffleOptions(q.opts, q.ci, q.optV);
+
+  // Store current correct index after shuffle
+  q._shuffledCI = ci;
+  q._shuffledOptV = optV;
+
+  // Build option buttons
+  const grid = document.getElementById('options-grid');
+  grid.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.onclick = () => !state.answering && onAnswer(i);
+
+    const lbl = document.createElement('span');
+    lbl.className = 'opt-letter';
+    lbl.textContent = letters[i];
+    btn.appendChild(lbl);
+
+    if (optV && optV[i]) {
+      // Visual option
+      const oc = document.createElement('canvas');
+      oc.width = 120; oc.height = 80;
+      oc.style.maxWidth = '100%';
+      btn.appendChild(oc);
+      setTimeout(() => renderVisual(oc, optV[i]), 0);
+    } else {
+      const t = document.createElement('span');
+      t.textContent = opt;
+      btn.appendChild(t);
+    }
+
+    grid.appendChild(btn);
+  });
+}
+
+function shuffleOptions(opts, ci, optV) {
+  const indices = [0,1,2,3];
+  // Fisher-Yates
+  for (let i = indices.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  const newOpts = indices.map(i => opts[i]);
+  const newOptV = optV ? indices.map(i => optV[i]) : null;
+  const newCI = indices.indexOf(ci);
+  return { opts: newOpts, ci: newCI, optV: newOptV };
+}
+
+function onAnswer(chosenIdx, timedOut = false) {
+  if (state.answering) return;
+  state.answering = true;
+  stopTimer();
+
+  const q = currentQuestion();
+  const answerTime = Date.now() - state.startTime;
+  const correct = !timedOut && chosenIdx === q._shuffledCI;
+
+  // Anti-cheat check
+  checkAntiCheat(answerTime, chosenIdx, timedOut);
+
+  // Record
+  state.history.push({
+    id: q.id,
+    domain: currentDomain(),
+    diff: q.diff,
+    correct,
+    time: answerTime,
+    timedOut,
+  });
+
+  adjustDifficulty(correct);
+
+  // Show feedback on buttons
+  const btns = document.querySelectorAll('.opt-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q._shuffledCI) btn.classList.add('correct');
+    else if (i === chosenIdx && !correct) btn.classList.add('incorrect');
+  });
+
+  // Flash feedback
+  showFeedback(correct, timedOut);
+
+  // Advance after 700ms
+  setTimeout(() => advance(), 700);
+}
+
+function showFeedback(correct, timedOut) {
+  const el = document.getElementById('feedback-flash');
+  const ico = document.getElementById('ff-icon');
+  ico.textContent = timedOut ? '⏰' : correct ? '✅' : '❌';
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 700);
+}
+
+function advance() {
+  state.questionIdx++;
+  const totalDone = state.history.length;
+
+  if (state.questionIdx >= Q_PER_DOMAIN) {
+    // Domain complete
+    const domainScores = calcDomainScores();
+    state.domainScores[currentDomain()] = domainScores[currentDomain()];
+    state.domainIdx++;
+    state.questionIdx = 0;
+    state.currentDiff = 2; // reset difficulty for new domain
+    state.consecutiveCorrect = 0;
+    state.consecutiveWrong = 0;
+
+    if (state.domainIdx >= DOMAINS_ORDER.length) {
+      // Test complete
+      showResults();
+    } else {
+      showDomainBreak();
+    }
+  } else {
+    showNextQuestion();
+  }
+}
+
+/* ============================================================
+   DOMAIN BREAK SCREEN
+   ============================================================ */
+function showDomainBreak() {
+  showScreen('domain-break');
+
+  const prevDomain = DOMAINS_ORDER[state.domainIdx - 1];
+  const nextDomain = DOMAINS_ORDER[state.domainIdx];
+  const di = DOMAIN_INFO[prevDomain];
+  const ndi = DOMAIN_INFO[nextDomain];
+
+  document.getElementById('break-ico').textContent =
+    prevDomain === 'sp' ? '🔢' : prevDomain === 'la' ? '💡' : prevDomain === 'vc' ? '📚' : prevDomain === 'nr' ? '🧮' : '🔷';
+
+  document.getElementById('break-title').textContent = `${di.name} completado`;
+  document.getElementById('break-desc').textContent = `El siguiente dominio es: ${ndi.name}`;
+
+  // Mini score ring
+  const score = state.domainScores[prevDomain] || 50;
+  const bc = document.getElementById('break-canvas');
+  bc.width = 180; bc.height = 180;
+  drawRing(bc, score, di.hex, score + '%');
+
+  // Stats
+  const dh = state.history.filter(h => h.domain === prevDomain);
+  const correct = dh.filter(h => h.correct).length;
+  document.getElementById('break-stats').textContent =
+    `Respuestas correctas: ${correct}/${dh.length} · Puntuación: ${score}%`;
+
+  document.getElementById('break-continue-btn').onclick = () => {
+    showScreen('question-screen');
+    showNextQuestion();
+  };
+}
+
+/* ============================================================
+   RESULTS & RADAR CHART
+   ============================================================ */
+function showResults() {
+  showScreen('results');
+
+  const domainScores = calcDomainScores();
+  const iq = calcIQ(domainScores);
+  const cls = getIQClassification(iq);
+  const reliability = getReliability();
+  const totalTime = Math.round((Date.now() - state.totalStartTime) / 1000);
+
+  // IQ ring
+  const iqCanvas = document.getElementById('iq-ring-canvas');
+  iqCanvas.width = 200; iqCanvas.height = 200;
+  const iqPct = Math.min(100, Math.max(0, (iq - 55) / 90 * 100));
+  drawRing(iqCanvas, iqPct, cls.color, '');
+
+  document.getElementById('iq-num').textContent = iq;
+  document.getElementById('iq-class').textContent = cls.label;
+  document.getElementById('iq-class').style.color = cls.color;
+  document.getElementById('iq-pct').textContent = `Percentil: ${cls.pct}`;
+
+  // Reliability
+  const relBadge = document.getElementById('rel-badge');
+  relBadge.className = 'rel-badge ' + (reliability === 'high' ? 'rel-high' : reliability === 'medium' ? 'rel-med' : 'rel-low');
+  relBadge.textContent = reliability === 'high' ? '✓ Alta fiabilidad' : reliability === 'medium' ? '⚠ Fiabilidad media' : '⚠ Baja fiabilidad';
+
+  // Stats
+  const correctCount = state.history.filter(h => h.correct).length;
+  const avgTime = Math.round(state.history.reduce((s,h) => s+h.time, 0) / state.history.length / 1000);
+  const avgDiff = (state.history.reduce((s,h) => s+h.diff, 0) / state.history.length).toFixed(1);
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-box"><div class="sv">${correctCount}/${TOTAL_Q}</div><div class="sl">Correctas</div></div>
+    <div class="stat-box"><div class="sv">${Math.round(correctCount/TOTAL_Q*100)}%</div><div class="sl">Precisión</div></div>
+    <div class="stat-box"><div class="sv">${avgTime}s</div><div class="sl">Tiempo medio</div></div>
+    <div class="stat-box"><div class="sv">${avgDiff}</div><div class="sl">Dificultad media</div></div>
+    <div class="stat-box"><div class="sv">${Math.floor(totalTime/60)}m ${totalTime%60}s</div><div class="sl">Duración total</div></div>
+    <div class="stat-box"><div class="sv">${reliability === 'high' ? 'Alta' : reliability === 'medium' ? 'Media' : 'Baja'}</div><div class="sl">Fiabilidad</div></div>
+  `;
+
+  // Domain bars
+  const domainRowsEl = document.getElementById('domain-rows');
+  domainRowsEl.innerHTML = '';
+  DOMAINS_ORDER.forEach(d => {
+    const score = domainScores[d];
+    const di = DOMAIN_INFO[d];
+    domainRowsEl.innerHTML += `
+      <div class="domain-row">
+        <div class="drow-name">${di.short}</div>
+        <div class="drow-bar-outer"><div class="drow-bar-inner" style="width:${score}%;background:${di.hex};"></div></div>
+        <div class="drow-num">${score}</div>
       </div>`;
-    }).join('');
-  }
-
-  const histHoy = estado.historialMed.filter(h=>h.fecha===fechaHoy());
-  if(!histHoy.length) {
-    hist.innerHTML = '<div style="color:#aaa;font-size:1rem;padding:10px">Todavía no tomaste ningún medicamento hoy</div>';
-  } else {
-    hist.innerHTML = histHoy.map(h=>`
-      <div class="historial-item">✅ ${h.nombre} — ${h.hora}</div>
-    `).join('');
-  }
-}
-
-function registrarToma(id, hora) {
-  const med = estado.medicacion.find(m=>m.id===id);
-  if(!med) return;
-  estado.historialMed.push({ medId:id, nombre:med.nombre, hora:horaActual(), fecha:fechaHoy() });
-  guardarDatos();
-  actualizarBadges();
-  renderMedicacion();
-  toast(`✅ ${med.nombre} registrado`);
-  hablar(`Muy bien Ester, ${med.nombre} anotado.`);
-  vibrar();
-}
-
-function eliminarMed(id) {
-  estado.medicacion = estado.medicacion.filter(m=>m.id!==id);
-  guardarDatos();
-  actualizarBadges();
-  renderMedicacion();
-  toast('Medicamento eliminado');
-}
-
-function horaActual() {
-  const d = new Date();
-  return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
-}
-
-function guardarMed() {
-  const nombre = document.getElementById('med-nombre').value.trim();
-  if(!nombre) { toast('⚠️ Ingresá el nombre del medicamento'); return; }
-  const nuevo = {
-    id: Date.now(),
-    nombre,
-    dosis: document.getElementById('med-dosis').value.trim() || '—',
-    hora1: document.getElementById('med-hora1').value || '08:00',
-    hora2: document.getElementById('med-hora2').value || '',
-    indicaciones: document.getElementById('med-indicaciones').value.trim()
-  };
-  estado.medicacion.push(nuevo);
-  guardarDatos();
-  cerrarForm('med');
-  actualizarBadges();
-  renderMedicacion();
-  toast(`💊 ${nombre} guardado`);
-  programarAlarma(nuevo);
-}
-
-// ── TURNOS ────────────────────────────────────────────────
-function renderTurnos() {
-  const lista = document.getElementById('lista-turnos');
-  if(!estado.turnos.length) {
-    lista.innerHTML = '<div style="text-align:center;color:#aaa;padding:30px;font-size:1.1rem">No hay turnos cargados</div>';
-    return;
-  }
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
-  const ordenados = [...estado.turnos].sort((a,b)=>new Date(a.fecha)-new Date(b.fecha));
-  lista.innerHTML = ordenados.map(t => {
-    const f = new Date(t.fecha+'T12:00:00');
-    const esHoy = f.toDateString()===new Date().toDateString();
-    const pasado = f < hoy;
-    return `<div class="item-card" style="border-color:${esHoy?'var(--verde)':pasado?'#ccc':'var(--azul)'}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start">
-        <div>
-          <div class="item-titulo">🏥 ${t.medico}</div>
-          <div class="item-hora">${formatFecha(t.fecha)} a las ${t.hora}</div>
-          ${t.dir?`<div class="item-detalle">📍 ${t.dir}</div>`:''}
-          ${t.tel?`<div class="item-detalle">📞 ${t.tel}</div>`:''}
-          ${t.notas?`<div class="item-detalle">📝 ${t.notas}</div>`:''}
-          ${esHoy?'<div style="color:var(--verde);font-weight:800;margin-top:6px">🌟 ¡ES HOY!</div>':''}
-        </div>
-        <button onclick="eliminarTurno(${t.id})" style="background:#fee2e2;color:#dc2626;border:none;border-radius:12px;padding:10px;font-size:.9rem;cursor:pointer;font-family:'Nunito',sans-serif;">🗑️</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function guardarTurno() {
-  const medico = document.getElementById('turno-medico').value.trim();
-  if(!medico) { toast('⚠️ Ingresá el nombre del médico'); return; }
-  const nuevo = {
-    id: Date.now(),
-    medico,
-    dir: document.getElementById('turno-dir').value.trim(),
-    tel: document.getElementById('turno-tel').value.trim(),
-    fecha: document.getElementById('turno-fecha').value,
-    hora: document.getElementById('turno-hora').value || '00:00',
-    notas: document.getElementById('turno-notas').value.trim()
-  };
-  estado.turnos.push(nuevo);
-  guardarDatos();
-  cerrarForm('turno');
-  renderTurnos();
-  toast(`🏥 Turno con ${medico} guardado`);
-}
-
-function eliminarTurno(id) {
-  estado.turnos = estado.turnos.filter(t=>t.id!==id);
-  guardarDatos();
-  renderTurnos();
-  toast('Turno eliminado');
-}
-
-// ── PAGOS ─────────────────────────────────────────────────
-function renderPagos() {
-  const lista = document.getElementById('lista-pagos');
-  if(!estado.pagos.length) {
-    lista.innerHTML = '<div style="text-align:center;color:#aaa;padding:30px;font-size:1.1rem">No hay pagos cargados</div>';
-    return;
-  }
-  const iconos = {Celular:'📱',Luz:'💡',Agua:'💧',Gas:'🔥',Internet:'🌐',Impuesto:'🏛️',Otro:'💳'};
-  lista.innerHTML = estado.pagos.map(p => {
-    const venc = new Date(p.fecha+'T12:00:00');
-    const hoy = new Date(); hoy.setHours(0,0,0,0);
-    const vencido = !p.pagado && venc < hoy;
-    return `<div class="item-card" style="border-color:${p.pagado?'var(--verde)':vencido?'var(--rojo)':'var(--amarillo)'}">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div class="item-titulo">${iconos[p.tipo]||'💳'} ${p.tipo}</div>
-          <div class="item-hora">${p.monto}</div>
-          <div class="item-detalle">Vence: ${formatFecha(p.fecha)}</div>
-          <div class="badge-estado ${p.pagado?'badge-pagado':'badge-pendiente'}">
-            ${p.pagado?'✅ Pagado':'⏰ Pendiente'}
-          </div>
-          ${vencido?'<div style="color:var(--rojo);font-weight:800;font-size:.9rem">⚠️ VENCIDO</div>':''}
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
-          ${!p.pagado?`<button onclick="marcarPago(${p.id})" style="background:var(--verde);color:white;border:none;border-radius:14px;padding:12px 16px;font-size:.95rem;font-weight:800;cursor:pointer;font-family:'Nunito',sans-serif;">✅ Pagar</button>`:''}
-          <button onclick="eliminarPago(${p.id})" style="background:#fee2e2;color:#dc2626;border:none;border-radius:12px;padding:8px 12px;font-size:.85rem;cursor:pointer;font-family:'Nunito',sans-serif;">🗑️</button>
-        </div>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function marcarPago(id) {
-  const p = estado.pagos.find(x=>x.id===id);
-  if(p) { p.pagado = true; guardarDatos(); actualizarBadges(); renderPagos(); toast('✅ Pago registrado'); hablar('Muy bien, pago registrado.'); vibrar(); }
-}
-
-function eliminarPago(id) {
-  estado.pagos = estado.pagos.filter(p=>p.id!==id);
-  guardarDatos(); actualizarBadges(); renderPagos(); toast('Pago eliminado');
-}
-
-function guardarPago() {
-  const tipo = document.getElementById('pago-tipo').value;
-  const monto = document.getElementById('pago-monto').value.trim();
-  const fecha = document.getElementById('pago-fecha').value;
-  if(!fecha) { toast('⚠️ Ingresá la fecha de vencimiento'); return; }
-  estado.pagos.push({ id:Date.now(), tipo, monto:monto||'—', fecha, pagado:false });
-  guardarDatos(); cerrarForm('pago'); actualizarBadges(); renderPagos();
-  toast(`💰 ${tipo} guardado`);
-}
-
-// ── CUMPLEAÑOS ────────────────────────────────────────────
-function renderCumples() {
-  const lista = document.getElementById('lista-cumples');
-  if(!estado.cumples.length) {
-    lista.innerHTML = '<div style="text-align:center;color:#aaa;padding:30px;font-size:1.1rem">No hay cumpleaños cargados</div>';
-    return;
-  }
-  const hoy = new Date();
-  lista.innerHTML = estado.cumples.map(c => {
-    const f = new Date(c.fecha+'T12:00:00');
-    const cumpleEsteAnio = new Date(hoy.getFullYear(), f.getMonth(), f.getDate());
-    const esHoy = cumpleEsteAnio.toDateString()===hoy.toDateString();
-    const diasFaltan = Math.ceil((cumpleEsteAnio-hoy)/(1000*60*60*24));
-    const edad = hoy.getFullYear() - f.getFullYear();
-    return `<div class="item-card" style="border-color:${esHoy?'var(--amarillo)':'var(--rosa)'}">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <div>
-          <div class="item-titulo">🎂 ${c.nombre}</div>
-          <div class="item-detalle">${c.relacion}</div>
-          <div class="item-hora">${formatFecha(c.fecha)}</div>
-          ${esHoy?`<div style="color:var(--amarillo);font-weight:900;font-size:1.1rem;margin-top:6px">🎉 ¡Cumple HOY! ${edad} años</div>`:
-            diasFaltan > 0 && diasFaltan <= 7 ? `<div style="color:var(--rosa);font-weight:800;margin-top:6px">📅 Faltan ${diasFaltan} días</div>`:''}
-        </div>
-        <button onclick="eliminarCumple(${c.id})" style="background:#fee2e2;color:#dc2626;border:none;border-radius:12px;padding:10px;font-size:.9rem;cursor:pointer;font-family:'Nunito',sans-serif;">🗑️</button>
-      </div>
-    </div>`;
-  }).join('');
-}
-
-function guardarCumple() {
-  const nombre = document.getElementById('cumple-nombre').value.trim();
-  if(!nombre) { toast('⚠️ Ingresá el nombre'); return; }
-  estado.cumples.push({
-    id:Date.now(), nombre,
-    relacion: document.getElementById('cumple-relacion').value.trim() || '—',
-    fecha: document.getElementById('cumple-fecha').value
   });
-  guardarDatos(); cerrarForm('cumple'); renderCumples();
-  toast(`🎂 ${nombre} guardado`);
+
+  // Radar chart
+  const radarC = document.getElementById('radar-canvas');
+  radarC.width = 320; radarC.height = 320;
+  drawRadar(radarC, DOMAINS_ORDER.map(d => domainScores[d]), DOMAINS_ORDER.map(d => DOMAIN_INFO[d].short));
+
+  // Strengths / weaknesses
+  const sorted = [...DOMAINS_ORDER].sort((a,b) => domainScores[b] - domainScores[a]);
+  const strengths = sorted.slice(0,2);
+  const weaknesses = sorted.slice(-2).reverse();
+
+  document.getElementById('strengths-list').innerHTML = strengths
+    .map(d => `<li class="rpt-li rpt-str">🌟 ${DOMAIN_INFO[d].name}: ${domainScores[d]}%</li>`).join('');
+
+  document.getElementById('weaknesses-list').innerHTML = weaknesses
+    .map(d => `<li class="rpt-li rpt-wk">📌 ${DOMAIN_INFO[d].name}: ${domainScores[d]}%</li>`).join('');
+
+  // Recommendations
+  const recs = generateRecommendations(domainScores, iq);
+  document.getElementById('recs-list').innerHTML = recs
+    .map(r => `<li class="rpt-li rpt-rec">💡 ${r}</li>`).join('');
 }
 
-function eliminarCumple(id) {
-  estado.cumples = estado.cumples.filter(c=>c.id!==id);
-  guardarDatos(); renderCumples(); toast('Eliminado');
+function generateRecommendations(scores, iq) {
+  const recs = [];
+  if (scores.sp < 50) recs.push('Practica series numéricas y rompecabezas de patrones diariamente.');
+  if (scores.la < 50) recs.push('Ejercita tu razonamiento con sudokus y acertijos lógicos.');
+  if (scores.vc < 50) recs.push('Lee textos variados y practica crucigramas para ampliar el vocabulario.');
+  if (scores.nr < 50) recs.push('Repasa operaciones mentales básicas y problemas de lógica matemática.');
+  if (scores.si < 50) recs.push('Explora puzles espaciales y juegos de rotación 3D para mejorar la visualización.');
+  if (iq >= 120) recs.push('Tu rendimiento es excelente. Considera actividades de alta estimulación cognitiva.');
+  if (iq >= 100 && iq < 120) recs.push('Tienes un buen potencial cognitivo. Mantén la mente activa con aprendizaje continuo.');
+  if (iq < 100) recs.push('Con práctica regular puedes mejorar significativamente tu rendimiento cognitivo.');
+  recs.push('Duerme al menos 7-8 horas por noche para consolidar el aprendizaje y la memoria.');
+  recs.push('El ejercicio físico regular mejora la función cognitiva y la memoria de trabajo.');
+  return recs.slice(0, 5);
 }
 
-function verificarCumples() {
-  const hoy = new Date();
-  estado.cumples.forEach(c => {
-    const f = new Date(c.fecha+'T12:00:00');
-    const cumpleHoy = f.getMonth()===hoy.getMonth() && f.getDate()===hoy.getDate();
-    if(cumpleHoy) {
-      setTimeout(()=>{
-        toast(`🎂 Hoy cumple ${c.nombre}!`);
-        hablar(`Ester, hoy es el cumpleaños de ${c.nombre}. ¡Qué lo pase muy bien!`);
-      }, 2500);
+/* ============================================================
+   CANVAS HELPERS (Ring + Radar)
+   ============================================================ */
+function drawRing(canvas, pct, color, label) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2, r = Math.min(W,H)*0.4;
+  const c = getColors();
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Background arc
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0, Math.PI*2);
+  ctx.strokeStyle = isDark() ? '#334155' : '#e5e7eb';
+  ctx.lineWidth = 14;
+  ctx.stroke();
+
+  // Fill arc
+  const start = -Math.PI/2;
+  const end = start + (pct/100)*Math.PI*2;
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, start, end);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 14;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+
+  if (label) {
+    ctx.fillStyle = c.text;
+    ctx.font = `bold ${W*0.14}px system-ui`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(label, cx, cy);
+  }
+}
+
+function drawRadar(canvas, values, labels) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2;
+  const n = values.length;
+  const maxR = Math.min(W,H) * 0.38;
+  const c = getColors();
+
+  ctx.clearRect(0, 0, W, H);
+
+  const angleStep = (Math.PI * 2) / n;
+  const getPoint = (i, r) => ({
+    x: cx + Math.cos(i * angleStep - Math.PI/2) * r,
+    y: cy + Math.sin(i * angleStep - Math.PI/2) * r,
+  });
+
+  // Grid rings
+  [0.25, 0.5, 0.75, 1].forEach(factor => {
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) {
+      const p = getPoint(i, maxR * factor);
+      i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
     }
+    ctx.closePath();
+    ctx.strokeStyle = isDark() ? '#334155' : '#e5e7eb';
+    ctx.lineWidth = 1;
+    ctx.stroke();
   });
-}
 
-// ── EMERGENCIA ────────────────────────────────────────────
-function renderEmergencia() {
-  const lista = document.getElementById('lista-emergencia');
-  lista.innerHTML = estado.emergencia.map(e=>`
-    <div class="emergencia-card">
-      <div class="em-icono">${e.icono}</div>
-      <div>
-        <div class="em-nombre">${e.nombre}</div>
-        <div class="em-tel">${e.tel}</div>
-      </div>
-      <a href="tel:${e.tel}" class="btn-llamar">📞</a>
-    </div>
-  `).join('');
-}
-
-// ── CALENDARIO ────────────────────────────────────────────
-let calFecha = new Date();
-
-function renderCalendario() {
-  const meses = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-  document.getElementById('cal-mes-titulo').textContent = `${meses[calFecha.getMonth()]} ${calFecha.getFullYear()}`;
-
-  const diasNombres = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-  const grid = document.getElementById('cal-grid');
-
-  let html = diasNombres.map(d=>`<div class="cal-dia-nombre">${d}</div>`).join('');
-
-  const primero = new Date(calFecha.getFullYear(), calFecha.getMonth(), 1);
-  const ultimo = new Date(calFecha.getFullYear(), calFecha.getMonth()+1, 0);
-  const hoy = new Date();
-
-  // días en blanco antes del 1
-  for(let i=0;i<primero.getDay();i++) html += '<div class="cal-dia"></div>';
-
-  for(let d=1;d<=ultimo.getDate();d++) {
-    const esHoy = d===hoy.getDate() && calFecha.getMonth()===hoy.getMonth() && calFecha.getFullYear()===hoy.getFullYear();
-    const fechaStr = `${calFecha.getFullYear()}-${(calFecha.getMonth()+1).toString().padStart(2,'0')}-${d.toString().padStart(2,'0')}`;
-    const tieneEvento = tieneEventoFecha(fechaStr);
-    html += `<div class="cal-dia ${esHoy?'hoy':''} ${tieneEvento?'tiene-evento':''}">${d}</div>`;
+  // Axes
+  for (let i = 0; i < n; i++) {
+    const p = getPoint(i, maxR);
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = isDark() ? '#475569' : '#d1d5db';
+    ctx.lineWidth = 1; ctx.stroke();
   }
 
-  grid.innerHTML = html;
+  // Data polygon
+  ctx.beginPath();
+  values.forEach((v, i) => {
+    const r = maxR * (v / 100);
+    const p = getPoint(i, r);
+    i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = isDark() ? 'rgba(129,140,248,0.25)' : 'rgba(79,70,229,0.15)';
+  ctx.fill();
+  ctx.strokeStyle = isDark() ? '#818cf8' : '#4f46e5';
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
 
-  // Próximos eventos
-  renderProximosEventos();
+  // Data points
+  values.forEach((v, i) => {
+    const r = maxR * (v / 100);
+    const p = getPoint(i, r);
+    ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI*2);
+    ctx.fillStyle = isDark() ? '#818cf8' : '#4f46e5';
+    ctx.fill();
+  });
+
+  // Labels
+  ctx.fillStyle = c.text;
+  ctx.font = `bold ${W*0.047}px system-ui`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  labels.forEach((lbl, i) => {
+    const p = getPoint(i, maxR * 1.22);
+    ctx.fillText(lbl, p.x, p.y);
+  });
 }
 
-function tieneEventoFecha(fecha) {
-  if(estado.turnos.some(t=>t.fecha===fecha)) return true;
-  if(estado.pagos.some(p=>p.fecha===fecha && !p.pagado)) return true;
-  const f = new Date(fecha+'T12:00:00');
-  if(estado.cumples.some(c=>{
-    const cf = new Date(c.fecha+'T12:00:00');
-    return cf.getMonth()===f.getMonth() && cf.getDate()===f.getDate();
-  })) return true;
-  return false;
+/* ============================================================
+   UI / SCREEN MANAGEMENT
+   ============================================================ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
 }
 
-function renderProximosEventos() {
-  const lista = document.getElementById('lista-eventos-cal');
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
-  const eventos = [];
+function setTheme(btn) {
+  document.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.documentElement.dataset.theme = btn.dataset.theme;
+  document.getElementById('btn-dark').textContent = btn.dataset.theme === 'dark' ? '☀️' : '🌙';
+  // Re-render current visual if question is shown
+  reRenderCurrentVisuals();
+}
 
-  estado.turnos.forEach(t=>{
-    const f = new Date(t.fecha+'T12:00:00');
-    if(f >= hoy) eventos.push({ fecha:f, texto:`🏥 Turno: ${t.medico} — ${formatFecha(t.fecha)} ${t.hora}` });
-  });
-  estado.pagos.filter(p=>!p.pagado).forEach(p=>{
-    const f = new Date(p.fecha+'T12:00:00');
-    if(f >= hoy) eventos.push({ fecha:f, texto:`💰 Pago: ${p.tipo} ${p.monto} — vence ${formatFecha(p.fecha)}` });
-  });
-  estado.cumples.forEach(c=>{
-    const cf = new Date(c.fecha+'T12:00:00');
-    const este = new Date(hoy.getFullYear(), cf.getMonth(), cf.getDate());
-    if(este >= hoy) eventos.push({ fecha:este, texto:`🎂 Cumpleaños de ${c.nombre} — ${formatFecha(c.fecha)}` });
-  });
+function setSize(btn) {
+  document.querySelectorAll('[data-size]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.documentElement.dataset.size = btn.dataset.size;
+}
 
-  eventos.sort((a,b)=>a.fecha-b.fecha);
-
-  if(!eventos.length) {
-    lista.innerHTML = '<div style="color:#aaa;padding:10px">No hay eventos próximos</div>';
-    return;
+function reRenderCurrentVisuals() {
+  const q = currentQuestion();
+  if (!q) return;
+  if (q.visual) {
+    const vc = document.getElementById('visual-canvas');
+    renderVisual(vc, q.visual);
   }
-
-  lista.innerHTML = eventos.slice(0,8).map(e=>`
-    <div class="item-card" style="border-color:var(--azul);padding:14px 18px">
-      <div style="font-size:1rem;font-weight:600">${e.texto}</div>
-    </div>
-  `).join('');
 }
 
-function cambiarMes(dir) {
-  calFecha.setMonth(calFecha.getMonth()+dir);
-  renderCalendario();
+function runCountdown(cb) {
+  showScreen('countdown');
+  let n = 3;
+  const numEl = document.getElementById('cd-num');
+  const lblEl = document.getElementById('cd-lbl');
+
+  const tick = () => {
+    numEl.textContent = n;
+    numEl.style.animation = 'none';
+    void numEl.offsetWidth;
+    numEl.style.animation = 'cdPop .8s ease';
+    if (n === 0) {
+      lblEl.textContent = '¡Adelante!';
+    }
+    if (n < 0) { cb(); return; }
+    n--;
+    setTimeout(tick, 900);
+  };
+  tick();
 }
 
-// ── FORMULARIOS ───────────────────────────────────────────
-function abrirForm(tipo) {
-  // Limpiar campos
-  document.querySelectorAll(`#form-${tipo} input, #form-${tipo} textarea`).forEach(el=>el.value='');
-  document.getElementById(`form-${tipo}`).classList.add('activo');
+/* ============================================================
+   APP START / RESET
+   ============================================================ */
+function startTest() {
+  // Reset state
+  state = {
+    domainIdx:0, questionIdx:0, currentDiff:2,
+    consecutiveCorrect:0, consecutiveWrong:0,
+    history:[], domainScores:{sp:null,la:null,vc:null,nr:null,si:null},
+    usedIds: new Set(),
+    timerInterval:null, timerLeft:0, timerMax:0,
+    answering:false, startTime:0, totalStartTime: Date.now(),
+    antiCheat:{ fastAnswers:0, sameAnswer:0, lastAnswer:null, sameCount:0 },
+    _currentQ: null,
+  };
+
+  runCountdown(() => {
+    showScreen('question-screen');
+    showNextQuestion();
+  });
 }
 
-function cerrarForm(tipo) {
-  document.getElementById(`form-${tipo}`).classList.remove('activo');
+function resetApp() {
+  showScreen('welcome');
 }
 
-// Cerrar form tocando afuera
-document.querySelectorAll('.form-overlay').forEach(o=>{
-  o.addEventListener('click', function(e){ if(e.target===this) this.classList.remove('activo'); });
+/* ============================================================
+   TOPBAR CONTROLS
+   ============================================================ */
+document.getElementById('btn-dark').addEventListener('click', () => {
+  const current = document.documentElement.dataset.theme;
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  document.getElementById('btn-dark').textContent = next === 'dark' ? '☀️' : '🌙';
+  reRenderCurrentVisuals();
+  // Sync settings buttons
+  document.querySelectorAll('[data-theme]').forEach(b => {
+    b.classList.toggle('active', b.dataset.theme === next);
+  });
 });
 
-// ── ALARMA MEDICACIÓN ─────────────────────────────────────
-let alarmaActivaMedId = null;
-
-function programarAlarma(med) {
-  const ahora = new Date();
-  [med.hora1, med.hora2].filter(Boolean).forEach(hora => {
-    const [h,m] = hora.split(':').map(Number);
-    const alarma = new Date();
-    alarma.setHours(h,m,0,0);
-    if(alarma > ahora) {
-      const diff = alarma - ahora;
-      setTimeout(()=>mostrarAlarma(med), diff);
-    }
+document.getElementById('btn-font').addEventListener('click', () => {
+  const sizes = ['normal','large','xlarge'];
+  const current = document.documentElement.dataset.size || 'normal';
+  const next = sizes[(sizes.indexOf(current)+1) % sizes.length];
+  document.documentElement.dataset.size = next;
+  document.querySelectorAll('[data-size]').forEach(b => {
+    b.classList.toggle('active', b.dataset.size === next);
   });
-}
-
-function mostrarAlarma(med) {
-  alarmaActivaMedId = med.id;
-  document.getElementById('alarmaTitulo').textContent = `¡Hora de tu medicamento!`;
-  document.getElementById('alarmaDetalle').textContent = `${med.nombre} — ${med.dosis}`;
-  document.getElementById('alarmaOverlay').classList.add('activo');
-  hablar(`Ester, es hora de tomar el ${med.nombre}.`);
-  vibrar();
-  sonar();
-}
-
-function marcarTomado() {
-  if(alarmaActivaMedId) registrarToma(alarmaActivaMedId, horaActual());
-  document.getElementById('alarmaOverlay').classList.remove('activo');
-}
-
-// ── SONIDO ────────────────────────────────────────────────
-function sonar() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain); gain.connect(ctx.destination);
-    osc.frequency.setValueAtTime(523, ctx.currentTime);
-    osc.frequency.setValueAtTime(659, ctx.currentTime + 0.15);
-    osc.frequency.setValueAtTime(784, ctx.currentTime + 0.3);
-    gain.gain.setValueAtTime(0.3, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
-    osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.8);
-  } catch(e) {}
-}
-
-function vibrar() {
-  if('vibrate' in navigator) navigator.vibrate([200,100,200]);
-}
-
-// ── TOAST ─────────────────────────────────────────────────
-let toastTimer;
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('activo');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove('activo'), 2800);
-}
-
-// ── UTILIDADES ────────────────────────────────────────────
-function formatFecha(str) {
-  if(!str) return '—';
-  const [y,m,d] = str.split('-');
-  return `${d}/${m}/${y}`;
-}
-
-// ── PROGRAMAR ALARMAS AL INICIO ───────────────────────────
-function programarTodasLasAlarmas() {
-  estado.medicacion.forEach(m => programarAlarma(m));
-}
-
-// ── INICIALIZAR ───────────────────────────────────────────
-window.addEventListener('load', () => {
-  // Esperar voces cargadas antes del saludo
-  if (speechSynthesis.getVoices().length === 0) {
-    speechSynthesis.addEventListener('voiceschanged', ()=>{}, {once:true});
-  }
-  programarTodasLasAlarmas();
 });
+
+/* ============================================================
+   ROUNDRECT POLYFILL (Safari < 15.4)
+   ============================================================ */
+if (!CanvasRenderingContext2D.prototype.roundRect) {
+  CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+    this.beginPath();
+    this.moveTo(x+r, y);
+    this.arcTo(x+w, y, x+w, y+h, r);
+    this.arcTo(x+w, y+h, x, y+h, r);
+    this.arcTo(x, y+h, x, y, r);
+    this.arcTo(x, y, x+w, y, r);
+    this.closePath();
+  };
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+// Show welcome screen on load
+showScreen('welcome');
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-// ── SERVICE WORKER — Hola Ester PWA ──────────────────────
-const CACHE = 'hola-ester-v1';
-const ARCHIVOS = ['/'];
+// ── SERVICE WORKER — CogniTest PWA ───────────────────────
+const CACHE = 'cognitest-v1';
+const ARCHIVOS = ['/', '/index.html', '/manifest.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
